@@ -1,5 +1,5 @@
 // Bewaart de app op het toestel, zodat hij ook zonder internet werkt. Raakt alleen zijn eigen bewaarplek aan.
-const PLEK='frontlinie-020d76a5d4',LIJST=['./','manifest.json','icoon-192.png'];
+const PLEK='frontlinie-9b19408112',LIJST=['./','manifest.json','icoon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(PLEK).then(c=>c.addAll(LIJST)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('frontlinie-')&&k!==PLEK).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return;

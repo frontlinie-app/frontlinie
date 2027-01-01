@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f5NwFTovVCuEN6LJs/livot36UZGM8CbHSb9/6pE6zw='; style-src 'sha256-Fe0gMVlRLFy76Hv7d+PBFKB5t7G2F6kmwg0sGSyJCWg='; font-src data:; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PFdNEMX3IGvxvoOzTB7MXvNiTcKuopJHRjLuU1ypFPY='; style-src 'sha256-L2D8b3J4wth6A56JTXHYBOHDbqX8eZUenspXxLXOJ5Y='; font-src data:; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <title>Frontlinie</title>
 <meta name="description" content="Je hulp aan tafel bij Axis &amp; Allies uit 1984. Kopen, vechten, inkomen en regels. Onofficieel, niet verbonden aan de maker.">
 <meta property="og:type" content="website"><meta property="og:title" content="Frontlinie"><meta property="og:description" content="Je hulp aan tafel bij Axis &amp; Allies uit 1984. Kopen, vechten, inkomen en regels. Onofficieel, niet verbonden aan de maker."><meta property="og:url" content="https://ulfberth-nl.github.io/frontlinie/"><meta property="og:image" content="https://ulfberth-nl.github.io/frontlinie/deel.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="nl_NL"><meta name="twitter:card" content="summary_large_image">
@@ -384,6 +384,25 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 /* weggaande panelen */
 .geest{position:fixed;overflow:hidden;pointer-events:none;z-index:60}.geest:empty{display:none}.geest *{pointer-events:none}
 .la .lk{position:relative;padding-top:16px;touch-action:none}.la .lk::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,255,255,.24)}
+/* landen naast elkaar: vijf gelijke vakken in een goot, past altijd en schuift nooit */
+.landrij{display:flex;flex:none;padding:4px;border-radius:20px;background:#15181b;box-shadow:inset 0 2px 6px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.06)}
+.landrij button{flex:1 1 0;min-width:0;min-height:62px;padding:7px 0 6px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--dof);font-weight:700;font-size:12px;line-height:15px;white-space:nowrap;transition:background .2s,color .2s}
+.landrij button.nu{background:var(--inkt);color:#1d2024;animation:chip .42s var(--bots)}.landrij .lt{position:relative;display:flex}.landrij i{position:absolute;right:-7px;bottom:-4px;width:17px;height:17px;border-radius:9px;background:#6fae50;color:#10200a;display:grid;place-items:center;box-shadow:0 0 0 2px #15181b}.landrij .nu i{box-shadow:0 0 0 2px var(--inkt)}
+@media(max-width:375px){.landrij button{font-size:11px}}
+@media(min-width:420px){.landrij button{font-size:14px;line-height:18px;min-height:68px}}
+@media(hover:hover) and (pointer:fine){.landrij button:not(.nu):hover{background:rgba(255,255,255,.07);color:var(--inkt)}}
+/* met een muis kun je niet opzij vegen: rijen lopen dan door op een volgende regel */
+@media(min-width:700px){.chips:not(.gedaan){flex-wrap:wrap;overflow:visible;-webkit-mask:none;mask:none}}
+/* schuifbalk in de stijl van de app, zonder pijltjes */
+@media(hover:hover) and (pointer:fine){
+ ::-webkit-scrollbar{width:14px;height:14px;background:transparent}::-webkit-scrollbar-button{display:none;width:0;height:0}::-webkit-scrollbar-corner,::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-track{margin:8px 0}
+ ::-webkit-scrollbar-thumb{border:4px solid transparent;border-radius:7px;background:rgba(240,232,210,.2) content-box;min-height:44px}::-webkit-scrollbar-thumb:hover{background-color:rgba(240,232,210,.38)}::-webkit-scrollbar-thumb:active{background-color:#c9a04a}
+ .la .lijf{scrollbar-gutter:stable;padding-right:6px}
+}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-color:rgba(240,232,210,.3) transparent}.lijf,.la,.kaartrand{scrollbar-width:thin}}
+/* geluid aan of uit op het beginscherm */
+.mute{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 8px);color:#f3ead2;opacity:.5;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6));transition:opacity .25s}.mute:focus-visible,.mute:hover{opacity:.95}.mute.uit{opacity:.72}
+.fan{text-wrap:balance}@media(max-width:419px){.landrij button{letter-spacing:-.02em}}
 </style>
 </head>
 <body>
@@ -1656,6 +1675,7 @@ opstel: { v: 'M2.300 10.300L8 8.200v11.700l-5.700 2.100zM16 10.300l5.700-2.100v1
     bak: { v: 'M5 8.300h14l-.9 11.300a2 2 0 0 1-2 1.900H7.900a2 2 0 0 1-2-1.900zM9 11l.3 7.800H11L10.800 11zM13.200 11l-.2 7.800h1.700L15 11z', z: 'M9.500 2.500h5a1 1 0 0 1 1 1v1h4.300v2.500H4.200V4.500h4.300v-1a1 1 0 0 1 1-1z' },
     munt: { z: 'M15.500 4.200a7.400 7.400 0 0 1 0 14.800 9.300 9.300 0 0 0 0-14.800z', v: 'M9.700 3.700a8 8 0 1 0 .01 0zM8.500 7.700h2.400v8H8.500z' },
     vlag: { v: 'M8 3.600c3.800-2.200 7 1.900 12.300-.2.5-.2 1 .1 1 .6v8.800c0 .3-.2.6-.5.7C15.500 15.600 12 11.700 8 13.800z', l: 'M5 3.500v17.500', z: 'M5 3z' },
+    luid: { v: 'M3 9.300A1.300 1.300 0 0 1 4.300 8h3.200l4.300-4.100c.7-.7 1.900-.2 1.900.8v14.600c0 1-1.200 1.500-1.900.8L7.500 16H4.300A1.300 1.300 0 0 1 3 14.700z', f: 'M17 9.200c1.300 1.600 1.300 4 0 5.600M19.700 6.600c2.700 3.100 2.700 7.700 0 10.800' }, stil: { v: 'M3 9.300A1.300 1.300 0 0 1 4.300 8h3.200l4.300-4.100c.7-.7 1.900-.2 1.900.8v14.600c0 1-1.200 1.500-1.900.8L7.500 16H4.300A1.300 1.300 0 0 1 3 14.700z', f: 'M17.300 9.500l5 5M22.300 9.500l-5 5' },
     film: { v: 'M4.500 3h15A2.500 2.500 0 0 1 22 5.500v13a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 18.500v-13A2.500 2.500 0 0 1 4.500 3zM9.500 8v8l6.500-4z' }, nog: { v: 'M4.300 3.300a1 1 0 0 1 1.700-.6l1.800 1.800A9 9 0 1 1 3 12h3.200a5.900 5.900 0 1 0 4-5.400l1.700 1.700a1 1 0 0 1-.7 1.700H5a1 1 0 0 1-1-1z' },
     stop: { z: 'M5 3h7.500A1.500 1.500 0 0 1 14 4.500V8h-3v8h3v3.500a1.500 1.500 0 0 1-1.500 1.500H5a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 5 3z', v: 'M16 6.700l5.200 4.700c.4.400.4.900 0 1.300L16 17.300c-.5.5-1.200.1-1.200-.5v-3.100H9.500v-3.400h5.300V7.200c0-.6.700-1 1.200-.5z' }
   };
@@ -1669,7 +1689,7 @@ opstel: { v: 'M2.300 10.300L8 8.200v11.700l-5.700 2.100zM16 10.300l5.700-2.100v1
     verder: [['M6 4.500h3.600l5.900 7.500-5.900 7.500H6l5.900-7.500zM13 4.500h3.600l5.900 7.500-5.900 7.500H13l5.900-7.500z']]
   };
   B.gravure = function (n, m, staal) { var k = staal ? ['#8c6420', '#f3d48a'] : ['#2a1803', '#7d5819'], id = staal ? 'grs' : 'grm'; return h('svg', { key: 'g' + n, width: m, height: m, viewBox: '-1 -1 26 26', 'aria-hidden': 'true', class: 'gravure' + (staal ? ' staal' : '') }, h('defs', { key: 'd' }, h('linearGradient', { id: id, x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: 0.1, 'stop-color': k[0] }), h('stop', { offset: 0.95, 'stop-color': k[1] }))), GRAV[n].map(function (q, i) { return h('path', { key: i, d: q[0], transform: q[1] || '', fill: 'url(#' + id + ')', 'fill-rule': n === 'kompas' && !i ? 'evenodd' : 'nonzero' }); })); };
-  B.ico = function (n, m) { var q = ICO[n]; m = m || 24; return h('svg', { key: 'i' + n, width: m, height: m, viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'ico i-' + n }, q.z ? h('path', { key: 'z', d: q.z, fill: 'currentColor', opacity: 0.5 }) : null, q.l ? h('path', { key: 'l', d: q.l, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }) : null, q.v ? h('path', { key: 'v', d: q.v, fill: 'currentColor', 'fill-rule': 'evenodd' }) : null); };
+  B.ico = function (n, m) { var q = ICO[n]; m = m || 24; return h('svg', { key: 'i' + n, width: m, height: m, viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'ico i-' + n }, q.z ? h('path', { key: 'z', d: q.z, fill: 'currentColor', opacity: 0.5 }) : null, q.l ? h('path', { key: 'l', d: q.l, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }) : null, q.f ? h('path', { key: 'f', d: q.f, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round' }) : null, q.v ? h('path', { key: 'v', d: q.v, fill: 'currentColor', 'fill-rule': 'evenodd' }) : null); };
 
   /* ---- geluid, ter plekke gemaakt ---- */
   var ac = null, aan = true, ruis = null; B.geluidAan = function (x) { aan = x; };
@@ -2366,6 +2386,7 @@ if (typeof module !== 'undefined') module.exports = FL;
     var keus = function (x, t, u, ic) { return h('button', { key: x, class: 'keus', onclick: begin(x) }, ic, h('b', null, t), h('span', null, u)); };
     return [h('div', { class: 'film' + (V.ok !== false ? '' : ' plat'), key: 'thuis' },
       V.ok !== false ? h('div', { class: 'doek', key: 'd' }, D('thuis')) : h('div', { class: 'decor', key: 'd', 'aria-hidden': 'true' }, [['dek', 'jp', 130], ['sla', 'de', 120], ['jag', 'uk', 110], ['tank', 'su', 190], ['inf', 'us', 120]].map(function (q) { return h('span', { key: q[0], class: 'p-' + q[0] }, B.plaat(q[0], q[1], q[2])); })),
+      h('button', { key: 'mute', class: 'rond mute' + (I.geluid ? '' : ' uit'), 'aria-label': 'Geluid', 'aria-pressed': String(!!I.geluid), title: I.geluid ? 'Geluid uitzetten' : 'Geluid aanzetten', onclick: function () { I.geluid = !I.geluid; B.schrijf('instel', I); B.geluidAan(I.geluid); B.klank('tik'); teken(); } }, B.ico(I.geluid ? 'luid' : 'stil', 21)),
       h('div', { class: 'titel', key: 't' }, h('p', null, 'Voorjaar 1942'), h('h1', null, 'Frontlinie')),
       h('div', { class: 'bevel', key: 'b' },
         U.hoe ? h('div', { key: 'hoe', class: 'hoe' }, h('div', { class: 'hk' }, h('h2', null, 'Hoe spelen jullie?'), h('button', { class: 'rond', 'aria-label': 'Terug', onclick: function () { B.klank('tik'); U.hoe = false; teken(); } }, B.ico('dicht'))), h('div', { class: 'keuzes' },
@@ -2912,7 +2933,7 @@ if (typeof module !== 'undefined') module.exports = FL;
   function opstelLa() { // het bord klaarzetten, per land afvinken
     var rg = r(), l = U.ol || rg.volgorde[0], o = rg.opstelling[l], af = B.lees('op') || {}, g = o ? Object.keys(o) : [], ok = g.filter(function (x) { return af[x]; }).length;
     function kl(x) { return Object.keys(rg.opstelling[x] || {}).every(function (y) { return af[y]; }) && rg.opstelling[x]; }
-    return la('Startbord', [h('div', { key: 'c', class: 'chips', style: 'margin-left:-16px;margin-right:-16px' }, rg.volgorde.map(function (x) { return h('button', { key: x, class: 'chip' + (x === l ? ' nu' : ''), onclick: function () { U.ol = x; B.klank('tik'); teken(); document.querySelector('.la .lijf').scrollTop = 0; } }, B.teken1(x, 22), nm(x), kl(x) ? B.ico('ok', 18) : null); })),
+    return la('Startbord', [h('div', { key: 'c', class: 'landrij' }, rg.volgorde.map(function (x) { return h('button', { key: x, class: x === l ? 'nu' : '', 'aria-pressed': String(x === l), 'aria-label': nm(x) + (kl(x) ? ', klaar' : ''), onclick: function () { U.ol = x; B.klank('tik'); teken(); document.querySelector('.la .lijf').scrollTop = 0; } }, h('span', { class: 'lt' }, B.teken1(x, 28), kl(x) ? h('i', null, B.ico('ok', 12)) : null), h('span', { class: 'ln' }, nm(x))); })),
       o ? h('div', { key: 'v' }, h('div', { class: 'geld' }, h('span', { class: 'dof' }, 'Startgeld ' + rg.landen[l].geld + ' IPC'), h('span', null, ok + ' van ' + g.length + ' gebieden')), pillen(ok, g.length, '#8fc46e')) : h('p', { key: 'v' }, 'Het startbord van ' + nm(l) + ' staat nog niet in de app. Gebruik hiervoor de referentiekaart. Het startgeld is ' + rg.landen[l].geld + ' IPC.'),
       h('div', { key: 'r' + l, class: 'rijen' }, g.map(function (x) { var q = o[x], leg = Object.assign({}, q); delete leg.zee; return h('button', { key: x, class: 'vlak opst' + (af[x] ? ' af' : ''), 'aria-pressed': String(!!af[x]), onclick: function () { if (af[x]) delete af[x]; else af[x] = 1; B.schrijf('op', af); B.klank(af[x] ? 'eraf' : 'tik'); B.tril(12); teken(); } }, h('span', { style: 'display:flex;align-items:center;min-height:26px' }, h('b', { style: 'flex:1;font-size:17px' }, gn(x)), h('span', { class: 'ds' + (af[x] ? ' raak' : ''), style: 'flex:none' }, af[x] ? B.ico('ok', 20) : null)), h('span', { class: 'wie' }, leger(leg, l, 54)), h('span', { class: 'kl dof', style: 'display:block;margin-top:2px' }, inWoord(leg) + '.'), q.zee ? h('span', { class: 'kl', style: 'display:block;margin-top:4px;color:var(--goud)' }, q.zee) : M.ZEE.some(function (k) { return q[k] && E(k).soort === 'zee'; }) ? h('span', { class: 'kl', style: 'display:block;margin-top:4px;color:var(--goud)' }, 'Schepen in de zee ernaast.') : null); }))]);
   }
