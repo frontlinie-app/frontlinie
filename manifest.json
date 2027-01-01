@@ -4,7 +4,7 @@
  "description": "Je hulp aan tafel bij Axis & Allies uit 1984. Kopen, vechten, inkomen en regels. Onofficieel, niet verbonden aan de maker.",
  "lang": "nl",
  "id": "./",
- "start_url": "./",
+ "start_url": "./app.html",
  "scope": "./",
  "display": "standalone",
  "background_color": "#1d2024",
