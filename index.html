@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rkSiOYscqT7VVBZA0k6QpN5FY6vZSQBxo+lWC8Uk834=' 'sha256-hUTFeqH+4iR0078PdbDt4ShuAgN5rCYAPVQUe7EX6Ak='; style-src 'sha256-bjUBtZl05giCtWkZAnuq0UBFPEr1rLejJHl0X4OeJcU='; font-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rkSiOYscqT7VVBZA0k6QpN5FY6vZSQBxo+lWC8Uk834=' 'sha256-lHA8sgQld0PjS7RoP4LAZoCVCCg/PH9Jc8CnEbGt8C4='; style-src 'sha256-bjUBtZl05giCtWkZAnuq0UBFPEr1rLejJHl0X4OeJcU='; font-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script>/* Staat als eerste in de pagina: wie de app al gebruikt, gaat meteen door. De welkomstpagina blijft te zien via #welkom. */
 (function () {
   var l = location, door = false; if (/^#welkom/.test(l.hash) || /app\.html$/.test(l.pathname)) return; // nooit in een kringetje
@@ -313,6 +313,7 @@ var FL = typeof FL === 'undefined' ? {} : FL;
   B.teken1 = function (l, m) { return h('svg', { key: 'teken' + l, class: 'teken', width: m, height: m, viewBox: '0 0 32 32', 'aria-hidden': 'true' }, TEKEN[l].map(function (q) { return h(q[0], q[1]); })); };
   /* Eén familie: volle vormen. v = hoofdvorm, z = zachte tweede laag, l = dikke lijn. Vaste optische maat van ongeveer 19 op 24. */
   var ICO = {
+    vonk: { v: 'M13.8 1.8L4.6 13.6C4.3 14 4.6 14.5 5.1 14.5H10.6L9.3 21.4C9.2 22.1 10 22.5 10.5 21.9L19.5 10.3C19.8 9.9 19.5 9.4 19 9.4H13.5L15 2.5C15.1 1.8 14.3 1.3 13.8 1.8z' },
     instel: { v: 'M10.05 4.96L10.29 2.05L13.71 2.05L13.95 4.96L15.60 5.65L17.83 3.75L20.25 6.17L18.35 8.40L19.04 10.05L21.95 10.29L21.95 13.71L19.04 13.95L18.35 15.60L20.25 17.83L17.83 20.25L15.60 18.35L13.95 19.04L13.71 21.95L10.29 21.95L10.05 19.04L8.40 18.35L6.17 20.25L3.75 17.83L5.65 15.60L4.96 13.95L2.05 13.71L2.05 10.29L4.96 10.05L5.65 8.40L3.75 6.17L6.17 3.75L8.40 5.65zM12 8.4a3.6 3.6 0 1 0 .01 0z' },
     deel: { z: 'M4 11.500h4v3H7v4h10v-4h-1v-3h4V19a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 19z', v: 'M12 2l5.600 6.100c.5.5.1 1.400-.6 1.400h-3.300v6.800h-3.400V9.500H7c-.7 0-1.100-.9-.6-1.400z' },
     kopie: { z: 'M3.500 15h3.300v3.300h10.400V15h3.300v4a2.500 2.500 0 0 1-2.500 2.500H6A2.500 2.500 0 0 1 3.500 19z', v: 'M12 16.500l-5.600-6.100c-.5-.5-.1-1.400.6-1.400h3.300V2.500h3.400V9H17c.7 0 1.100.9.6 1.400z' },
