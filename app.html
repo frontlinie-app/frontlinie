@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AqJRlOT9AIXD+cVKrqh2JCoFqoaHuFkK43lwP/fSuco='; style-src 'sha256-5BRxDvGzLcEpDgkgZECeW1MfU8qwgb/RHZ2iLYXIb7M='; font-src data:; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lcIb40qnmQfZnzyVp9RmxA3Bl8ft8A0ovpf7V9exWtI='; style-src 'sha256-lyka+VXrl3Vx2H6R4sdzjgweR3AheWH8rUUbNHEUYbo='; font-src data:; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <title>Frontlinie</title>
 <link rel="canonical" href="https://frontlinie-app.github.io/frontlinie/">
 <meta name="description" content="Je hulp aan tafel bij Axis &amp; Allies uit 1984. Kopen, vechten, inkomen en regels. Onofficieel, niet verbonden aan de maker.">
@@ -449,11 +449,12 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .zk{position:relative;overflow:hidden;min-height:150px;padding:10px 10px 14px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;text-align:center;background:linear-gradient(#2b5266,#173342);box-shadow:inset 0 0 0 1px rgba(190,225,240,.22),0 3px 0 #0e222d}.zk b{font-size:18px;line-height:24px}.zk small{font-size:14px;line-height:18px;color:#c4d8e0;min-height:36px}.zkp{flex:1;display:flex;align-items:center;justify-content:center;min-height:62px}.zk.weg .zkp{animation:zkvaar 2.6s ease-in-out infinite}@keyframes zkvaar{0%,15%{transform:none;opacity:1}70%{transform:translateX(-34px);opacity:.25}71%{transform:translateX(26px);opacity:0}100%{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.zk.weg .zkp{animation:none}}
 .enkelA .naamV,.enkelV .naamA{visibility:hidden}
 .zktel{display:flex;align-items:center;gap:6px;padding:2px 4px 0 6px;font-size:15px}.zktel span{flex:1}.zktel b{min-width:56px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums}.zktel .pm{width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:700;color:var(--uit)}.zktel .pm.kan{color:var(--inkt)}
-.paneel .onder{flex-flow:row wrap;justify-content:center;gap:0 14px}
+.paneel .onder{flex-flow:row wrap;justify-content:center;gap:6px 10px}
 .landen{width:100%;max-width:420px;display:flex;align-items:center;gap:12px;text-align:left;border-radius:14px;padding:10px 14px;background:rgba(217,176,76,.12)}.landen>div{flex:1;min-width:0}.landen b,.landen span{display:block}.landen span{font-size:14px;line-height:1.35;color:var(--dof);margin-top:2px}
 .leesm{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.leesm small{width:100%;font-size:13px;color:var(--dof)}.leesm button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;background:rgba(255,255,255,.07);font-weight:600;font-size:15px;color:var(--inkt)}.leesm button svg{color:var(--goud)}.zeg .leesm{margin-top:10px}
 .groepje{font-size:15px;color:var(--dof);margin:10px 0 0 4px}.thema small{display:block;line-height:17px;margin-top:2px}.thema .hk{padding:9px 0}.thema .boek h3{color:var(--goud);font-size:15px;margin-top:6px}.thema .blz{font-size:13px;color:var(--dof);padding:0 2px 14px 6px}.thema .boek{padding-bottom:12px}
 .tabs:has(button:nth-of-type(4)) button{font-size:13px;letter-spacing:-.2px}
+.paneel .onder:has(.vlucht) .tekst{min-height:44px;padding:0 13px;border-radius:22px;border:1.5px solid rgba(243,234,210,.38);color:var(--inkt);font-size:15px}.paneel .onder:has(.vlucht){margin-top:2px;padding:0 8px 4px}.geenvlucht{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;color:var(--dof)}
 
 @media (display-mode:standalone),(display-mode:fullscreen){:root{--vh:1vh}html,body,#app{height:100vh}}
 </style>
@@ -837,7 +838,7 @@ var FL = typeof FL === 'undefined' ? {} : FL;
 (function () {
   'use strict';
   var W = { kan: false, stand: '', op: null }, N = typeof navigator !== 'undefined' ? navigator.serviceWorker : null, gekeken = 0, UUR = 3600000, zoekt = null, rust = 0;
-  W.nu = '6c78065965'; W.dag = '2 januari 2027'; // vult bouw/los.js in
+  W.nu = 'c170782fe9'; W.dag = '2 januari 2027'; // vult bouw/los.js in
   function naar(s) { if (W.stand === 'nieuw' || W.stand === s) return; W.stand = s; if (W.op) W.op(s); clearTimeout(rust); if (s === 'actueel' || s === 'geen') rust = setTimeout(function () { naar(''); }, 60000); } // nieuw blijft nieuw tot je bijwerkt
   function vraag() { if (N && N.controller) N.controller.postMessage('versie'); }
   // stand: '' = nog niet gekeken, zoekt, actueel, nieuw, geen (geen internet)
@@ -2991,12 +2992,13 @@ if (typeof module !== 'undefined') module.exports = FL;
           voet.push(h('button', { key: 'door', class: 'knop goud', onclick: function () { gooi([kanVerder(w), { t: 'besluit', w: 'door' }]); } }, vr ? 'Hij vecht door' : doorTekst(T)));
         } else voet.push(h('button', { key: open2 ? 'kies' : 'ok', class: 'knop goud' + (open2 ? ' wacht offer' : ''), onclick: function () { if (open2) { U.por = (U.por || 0) + 1; return nee('Tik op de rode knop bij wat je kwijtraakt.'); } gooi([kanVerder(w)]); if (S.gevecht.stap === 'eind' && !U.bezig) { nieuweStap(); slotklank(b); teken(); } } }, open2 ? [offer(b, land, z), h('span', { key: 't' }, 'Nog ' + open2 + ' kiezen')] : T && T.gevecht.stap === 'eind' ? 'Naar de uitslag' : T && vr ? 'Nu zijn treffers' : T && T.gevecht.stap === 'ver' ? 'Schiet terug met ' + M.stenen(T.gevecht) : 'Verder'));
         if (st === 'kiesA' && !b.solo && !b.landing && T && T.gevecht.stap === 'besluit' && !subsLos(T.gevecht)) onder = vlucht(function () { doe(kanVerder(w)); doe({ t: 'besluit', w: 'terug' }); nieuweStap(); slotklank(b); teken(); }, vr);
+        if (st === 'kiesA' && b.landing && T && T.gevecht.stap === 'besluit') onder = geenVlucht();
       } else if (st === 'besluit' && b.solo) {
         var besl = function (w2) { return function () { gooi([{ t: 'besluit', w: w2 }]); if (S.gevecht.stap === 'eind') { slotklank(b); teken(); } }; }, mA = b.mij === 'A'; kopt = mA ? 'Staat er nog een vijand?' : 'Valt hij nog aan?';
         voet.push(h('button', { key: 'weg', class: 'knop', onclick: besl('weg') }, mA ? 'Nee, gewonnen' : 'Nee, hij is weg'), h('button', { key: 'door', class: 'knop goud', onclick: besl('door') }, mA ? 'Ja, vecht door' : 'Ja, verder'));
-        onder = [mA && !b.landing ? vlucht(besl('terug')) : null, b.type === 'zee' && b[b.mij].sub && tot(b[b.mij]) > b[b.mij].sub ? h('button', { key: 'sw', class: 'tekst', onclick: function () { U.subk = true; U.nsub = null; B.klank('tik'); veld(); teken(); } }, 'Onderzeeërs laten wegvaren') : null];
+        onder = [mA ? b.landing ? geenVlucht() : vlucht(besl('terug')) : null, b.type === 'zee' && b[b.mij].sub && tot(b[b.mij]) > b[b.mij].sub ? h('button', { key: 'sw', class: 'tekst', onclick: function () { U.subk = true; U.nsub = null; B.klank('tik'); veld(); teken(); } }, 'Onderzeeërs laten wegvaren') : null];
       } else if (st === 'besluit') { // geen vraag: doorvechten is de gewone volgende stap, terug mag altijd via het rustige knopje eronder
-        kopt = 'Op naar ronde ' + (b.ronde + 1); onder = [subsLos(b) && save.acties[save.acties.length - 1].t !== 'besluit' ? subsWeg(b) : null, b.landing ? null : vlucht(function () { doe({ t: 'besluit', w: 'terug' }); nieuweStap(); slotklank(b); teken(); }, vreemd(b))];
+        kopt = 'Op naar ronde ' + (b.ronde + 1); onder = [subsLos(b) && save.acties[save.acties.length - 1].t !== 'besluit' ? subsWeg(b) : null, b.landing ? geenVlucht() : vlucht(function () { doe({ t: 'besluit', w: 'terug' }); nieuweStap(); slotklank(b); teken(); }, vreemd(b))];
         voet.push(h('button', { key: 'door', class: 'knop goud', onclick: function () { gooi([{ t: 'besluit', w: 'door' }]); } }, vreemd(b) ? 'Hij vecht door' : doorTekst(S))); }
       else kopt = 'Wegvaren of blijven?';
       if (subStap(b)) { kopt = 'Wegvaren of blijven?'; zin = nm(land) + ' beslist'; voet = []; onder = null; }
@@ -3004,7 +3006,7 @@ if (typeof module !== 'undefined') module.exports = FL;
       if (U.spoor.length) voet.unshift(h('button', { key: 'terug', class: 'knop', 'aria-label': 'Laatste tik ongedaan maken', onclick: function () { B.klank('tik'); spoorTerug(); } }, B.ico('terug')));
       if (b.solo && !U.spoor.length && /^(in|verlies|besluit|bijstel)$/.test(save.acties[save.acties.length - 1].t)) voet.unshift(h('button', { key: 'terug2', class: 'knop', 'aria-label': 'Vorige stap', onclick: function () { naarMoment(save.acties.length - 1); } }, B.ico('terug')));
       P = [h('div', { class: 'pk', key: 'pk', onclick: function (e) { if (!e.target.closest('button')) FL.lade.wissel(); } }, B.teken1(land, 28), zin ? h('div', { class: 'tk' }, h('span', { class: 'zin' }, zin), h('h2', { key: 'h' + save.acties.length + (open2 ? '' : 'k') }, kopt)) : h('h2', null, kopt), h('button', { class: 'rond', 'aria-label': 'Uitleg van deze stap', 'aria-expanded': String(!!U.uitleg), onclick: function () { U.uitleg = !U.uitleg; teken(); } }, h('b', { style: 'width:28px;height:28px;border-radius:14px;border:1px solid var(--lijn);line-height:26px;display:block;color:' + (U.uitleg ? 'var(--goud)' : 'var(--dof)') }, '?'))),
-        st === 'bombardement' && !U.uitleg && !tegen ? h('p', { class: 'zeg', key: 'bomb' }, 'Ze schieten één keer vanaf zee en kunnen niet geraakt worden.') : U.uitleg ? h('div', { class: 'zeg', key: 'uit' }, UITLEG[st], tegen ? null : leesMeer(themaNu().slice(0, 1))) : tegen ? null : st === 'ver' && tot(b.wegV) ? h('p', { class: 'zeg', key: 'ver' }, 'Wat net geraakt is, schiet nog één keer mee.') : b.landing && st === 'besluit' ? h('p', { class: 'zeg', key: 'lan' }, 'Een leger dat van zee komt, kan niet terug.') : null,
+        st === 'bombardement' && !U.uitleg && !tegen ? h('p', { class: 'zeg', key: 'bomb' }, 'Ze schieten één keer vanaf zee en kunnen niet geraakt worden.') : U.uitleg ? h('div', { class: 'zeg', key: 'uit' }, UITLEG[st], tegen ? null : leesMeer(themaNu().slice(0, 1))) : tegen ? null : st === 'ver' && tot(b.wegV) ? h('p', { class: 'zeg', key: 'ver' }, 'Wat net geraakt is, schiet nog één keer mee.') : null,
         h('div', { class: 'pl', key: 'pl' + st }, b.solo && b.noem && !kz ? noemVak(b) : null, invul(b) ? krijgVak(b) : kz ? verliesRijen(b, land, z) : worp ? (st === 'schade' ? schadeVak(b) : (U.zelf ? M.groepen(b) : handjes(M.groepen(b))).map(function (g, i) { return U.zelf ? worpVak(b, g, i, land) : groep(g, i, land, b, M.gooier(b)); })) : subStap(b) ? subKeus(b, z, land) : stand2(b), I.kansen && !b.solo && (st === 'besluit' || (st === 'aan' && b.ronde === 1)) ? kansNu(b) : null),
         voet.length ? h('div', { class: 'voet', key: 'v' }, voet) : null, onder ? h('div', { class: 'onder', key: 'o' }, onder) : null];
     }
@@ -3026,6 +3028,7 @@ if (typeof module !== 'undefined') module.exports = FL;
       al > 1 ? h('div', { class: 'zktel' }, h('span', null, 'Hoeveel varen er weg?'), h('button', Object.assign({ class: 'pm' + (n > 1 ? ' kan' : ''), 'aria-label': 'Eén minder laten wegvaren' }, B.houd(tel(-1), tel(1))), B.pm('-')), h('b', null, n + ' van ' + al), h('button', Object.assign({ class: 'pm bij' + (rest ? ' kan' : ''), 'aria-label': 'Eén meer laten wegvaren' }, B.houd(tel(1), tel(-1))), B.pm('+'))) : null);
   }
   function vlucht(f, hij) { return h('button', { key: 'vl', class: 'tekst vlucht', onclick: function () { U.vl = f; U.la = 'vlucht'; B.klank('tik'); teken(); } }, B.ico('vlag', 18), hij ? 'Hij trekt zich terug' : 'Terugtrekken'); }
+  function geenVlucht() { return h('span', { key: 'vl', class: 'geenvlucht' }, B.ico('vlag', 18), 'Van zee geland, dus terug kan niet'); }
   function vluchtLa() { var b = S.gevecht, hij = vreemd(b) || b.solo && b.mij !== 'A'; return la('Terugtrekken?', [h('p', { key: 'p' }, 'Het gevecht is dan voorbij. ' + (b.type === 'zee' ? 'Alles vaart' : 'Alles gaat') + ' samen naar één gebied ernaast waar aanvallers vandaan kwamen.')], [h('button', { key: 'j', class: 'knop', onclick: function () { var f = U.vl; U.la = null; U.vl = null; if (f) f(); } }, hij ? 'Ja, hij gaat terug' : 'Ja, trek terug'), h('button', { key: 'n', class: 'knop goud', onclick: function () { U.la = null; U.vl = null; B.klank('tik'); teken(); } }, 'Toch niet')]); }
   function weg1(t) { return h('button', { key: 'w1', class: 'tekst', onclick: function () { var b = S.gevecht; gooi([{ t: 'besluit', w: 'weg' }]); if (b.stap === 'eind') { slotklank(b); teken(); } } }, t); }
   function offer(b, land, z) { // lege plekken in de knop: elk gekozen stuk valt erin, zijn ze vol dan wordt de knop goud
