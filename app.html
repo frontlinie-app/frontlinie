@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OqFSEm8wdqdtQsxnoDqF9mqx2bNR2To9LFW1rMBCtXw='; style-src 'sha256-REyWoMOfEPOZz2xyczRsxgdwH2X5ya9zdMGt8LRxDrY='; font-src data:; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LMVFjxl7fxu7t+7mYwkZxxd+aXW1VaL5hXoyJWDZ4J8='; style-src 'sha256-HB2bZuD2CoLGyxlG8W65zk6pTVisETuypfdkNYHsR2U='; font-src data:; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <title>Frontlinie</title>
 <link rel="canonical" href="https://frontlinie-app.github.io/frontlinie/">
 <meta name="description" content="Je hulp aan tafel bij Axis &amp; Allies uit 1984. Kopen, vechten, inkomen en regels. Onofficieel, niet verbonden aan de maker.">
@@ -25,7 +25,7 @@ h1,h2,h3,p{margin:0}h1,h2,.st{font-family:Stencil,Georgia,serif;font-weight:700;
 canvas{display:block;width:100%;height:100%}
 img{display:block;user-select:none;-webkit-user-drag:none}
 .ico{display:block}
-#app{padding-top:env(safe-area-inset-top);height:100vh;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--bg)}
+#app{padding-top:var(--st);height:100vh;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--bg)}
 .su{--land:#9a4a1c;--acc:#ee9a5a}.de{--land:#5f6872;--acc:#c3ccd5}.uk{--land:#6b5b49;--acc:#dcb98a}.jp{--land:#786400;--acc:#ecd94f}.us{--land:#4a6128;--acc:#b7cf8a}
 :root{--vh:1vh}@supports(height:1dvh){:root{--vh:1dvh}} /* in een ingesloten venster op de iPhone is 1vh het hele scherm, 1dvh wat je echt ziet */
 /* kop */
@@ -42,7 +42,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .fase i{position:absolute;top:0;height:28px;border-radius:14px;background:var(--inkt)}
 /* lijf */
 .lijf{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px;-webkit-overflow-scrolling:touch}
-.voet{flex:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(29,32,36,0),var(--bg) 14px);display:flex;gap:10px;z-index:2}
+.voet{flex:none;padding:12px 16px calc(12px + var(--sb));background:linear-gradient(rgba(29,32,36,0),var(--bg) 14px);display:flex;gap:10px;z-index:2}
 .knop{min-height:52px;border-radius:26px;padding:0 20px;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--lijn);text-align:center;line-height:1.15;transition:background .2s,opacity .2s,box-shadow .12s;position:relative;isolation:isolate;box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 4px 0 rgba(0,0,0,.34)}
 .knop:not(.goud):not(.wacht){background-color:#2b3037}
 .knop::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--px,50%) var(--py,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 60%);opacity:0;transition:opacity .45s}
@@ -97,7 +97,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .beurt .zon{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 46%,var(--land) 0 9deg,color-mix(in srgb,var(--land) 74%,#f0e2b9) 9deg 18deg);animation:draai 90s linear infinite;inset:-60%}
 @keyframes rondom{to{transform:rotate(360deg)}}
 .beurt .korrel{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(240,226,185,.75),rgba(240,226,185,0) 48%),radial-gradient(rgba(0,0,0,.14) 1px,transparent 1.4px) 0 0/5px 5px}
-.beurt .in{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(28px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));text-align:center;min-height:0}
+.beurt .in{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(28px + var(--st)) 20px calc(20px + var(--sb));text-align:center;min-height:0}
 .lint{background:#23272c;color:#efe6cc;padding:10px 22px 12px;transform:rotate(-2deg);box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .lint h1{font-size:38px;line-height:40px}.lint.klein h1{font-size:28px;line-height:32px}
 .beurt canvas{width:100%;flex:1;min-height:0}
@@ -140,11 +140,6 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .groep{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:16px;padding:8px 12px;min-height:62px;flex:none}
 .groep .bij{width:58px;flex:none;font-size:13px;line-height:15px;color:var(--dof)}.groep .bij b{display:block;font-size:22px;line-height:26px;color:var(--inkt)}
 .groep .wie{flex:1;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;min-width:0}.groep .wie span{display:flex;align-items:center;gap:4px;font-weight:700;font-size:18px}
-.tegen .paneel.draai{order:-1;transform:rotate(180deg);border-radius:22px 22px 0 0;margin:0 0 -14px}
-.strijd.om .naamA,.strijd.om .naamV{top:22px}.strijd.om .uitslag{bottom:10px}
-.tegen .strook{order:5;height:44px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--dof);font-size:14px;flex:none}
-.tegen .strook.draai{order:-1;transform:rotate(180deg)}
-.tegen .skop{order:-2}
 .einde{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:8px 16px}
 .stempel{font-family:Stencil,serif;font-size:36px;line-height:40px;border:5px solid currentColor;border-radius:10px;padding:8px 20px;transform:rotate(-4deg);animation:stempel .38s cubic-bezier(.2,1.6,.4,1)}@keyframes stempel{from{transform:rotate(-14deg) scale(2.6);opacity:0}}
 .dobbels{position:absolute;inset:0;z-index:30;background:rgba(14,16,18,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:op .2s;padding:20px;text-align:center}.dobbels canvas{width:100%;height:300px}
@@ -161,14 +156,14 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .pm,.rond{position:relative}.pm::before,.rond::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(255,255,255,.16);transform:scale(.3);opacity:0;transition:transform .35s var(--bots),opacity .35s;pointer-events:none}.pm[data-druk]::before,.rond[data-druk]::before{transform:none;opacity:1;transition-duration:.14s,.05s}
 .ds{transition:background .18s,border-color .18s}.opst .ds.raak{animation:vink .45s var(--bots)}@keyframes vink{from{transform:scale(.4) rotate(-25deg)}}.opst .ds.raak path{stroke-dasharray:30;animation:streep .3s .06s backwards}@keyframes streep{from{stroke-dashoffset:30}}
 .chip[data-druk]{background:rgba(255,255,255,.14)}.chip.nu[data-druk]{background:#fff8e4}.chip.nu{animation:chip .42s var(--bots)}@keyframes chip{from{transform:scale(.93,1.08)}}
-.hap{position:absolute;left:0;right:0;top:calc(8px + env(safe-area-inset-top));background:#efe6cc;color:#1d2024;font-weight:700;border-radius:22px;padding:11px 20px;z-index:40;animation:hap .45s var(--bots);box-shadow:0 8px 22px rgba(0,0,0,.45);width:max-content;max-width:88%;text-align:center;font-size:15px;line-height:19px;margin:0 auto}@keyframes hap{from{transform:translateY(-130%)}}
+.hap{position:absolute;left:0;right:0;top:calc(8px + var(--st));background:#efe6cc;color:#1d2024;font-weight:700;border-radius:22px;padding:11px 20px;z-index:40;animation:hap .45s var(--bots);box-shadow:0 8px 22px rgba(0,0,0,.45);width:max-content;max-width:88%;text-align:center;font-size:15px;line-height:19px;margin:0 auto}@keyframes hap{from{transform:translateY(-130%)}}
 @media(min-width:900px) and (min-height:560px){#app{max-width:none}.kop,.voet{padding-left:max(16px,calc(50% - 320px));padding-right:max(16px,calc(50% - 320px))}.lijf{padding-left:max(16px,calc(50% - 320px));padding-right:max(16px,calc(50% - 320px))}
  .kaart.ruim{margin:0;border-radius:18px}
  .breed.lijf{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;padding-left:max(24px,calc(50% - 590px));padding-right:max(24px,calc(50% - 590px));gap:20px}
  .breed.enkel{grid-template-columns:minmax(0,900px);justify-content:center}
  .la{left:50%;right:auto;width:640px;margin-left:-320px}.la .lijf{padding-left:20px;padding-right:20px}
- .strijd:not(.tegen){display:grid;grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);grid-template-rows:auto minmax(0,1fr)}.strijd:not(.tegen) .skop{grid-column:1/3}.strijd:not(.tegen) .veld{height:100%}.strijd:not(.tegen) .paneel{margin:0;border-radius:22px 0 0 0}
- .strijd .voet{padding-left:16px;padding-right:16px}.tegen .veld{height:calc(var(--vh)*44)}.beurt canvas{max-width:760px}}
+ .strijd{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);grid-template-rows:auto minmax(0,1fr)}.strijd .skop{grid-column:1/3}.strijd .veld{height:100%}.strijd .paneel{margin:0;border-radius:22px 0 0 0}
+ .strijd .voet{padding-left:16px;padding-right:16px}.beurt canvas{max-width:760px}}
 @media(max-height:700px){.rij{min-height:58px}.stempel{font-size:28px;line-height:32px;padding:6px 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}}
 @media print{#app{display:block;height:auto;max-width:none;background:#fff;color:#000}}
@@ -227,11 +222,9 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .som3{display:flex;align-items:flex-start;gap:10px}.som3 b{display:block;font-size:26px;line-height:30px;color:var(--inkt)}.som3 small{font-size:13px}.som3 .op b{color:var(--dof);font-weight:500}.som3 .goudt b{color:var(--goud)}
 .hs .hk{display:flex;align-items:center;gap:12px;width:100%;text-align:left}.hs h2{font-size:21px;line-height:25px;flex:1}.beeld{width:58px;min-height:42px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--goud)}.hs .boek{margin-top:8px}
 .dichtbaar{padding:0 14px 0 10px;flex:none}.dichtbaar .hk{min-height:58px}.dichtbaar .tk{flex:1;min-width:0}.dichtbaar .tk b{display:block;font-size:16px;line-height:20px}.dichtbaar small{font-size:13px;color:var(--dof)}.dichtbaar .boek{padding:0 2px 16px 6px;margin-top:0}.pijl{color:var(--dof);transition:transform .35s var(--bots)}.op .pijl{transform:rotate(90deg)}
-.tegen .skop{min-height:46px;padding-top:2px;padding-bottom:2px}.tegen .strook{height:34px}.tegen .paneel .voet{padding-top:4px;padding-bottom:10px}.tegen .paneel .onder{margin:-8px 0 0}
-@media(max-width:899px){.tegen .veld.klein{height:clamp(96px,calc(var(--vh)*15),200px)}}
 .klus,.hs{flex:none}.la:has(.zoek){height:92%}.la:has(.zoek) .lijf{flex:1}
 .paneel{margin-top:calc(-14px - var(--op,0px))}.veld .uitslag{bottom:calc(22px + max(0px,var(--op,0px)))}
-.paneel .voet{padding-bottom:12px}.paneel{padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - 10px))}.paneel .onder{margin:-6px 0 2px}
+.paneel .voet{padding-bottom:12px}.paneel{padding-bottom:max(0px,calc(var(--sb) - 10px))}.paneel .onder{margin:-6px 0 2px}
 [data-lade] .paneel::before{content:"";position:absolute;left:50%;top:6px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.28);z-index:3}[data-lade] .pk,[data-lade] .veld,[data-lade] .veld canvas,[data-lade] .paneel .voet{touch-action:none}[data-lade] .pk{padding-top:16px;cursor:grab}[data-lade] .paneel>.pl:first-child{margin-top:12px}
 [data-meer]+.voet::before{top:-34px;height:38px;background:linear-gradient(transparent,rgba(24,27,31,.96) 62%)}[data-meer]+.voet::after{top:-15px;width:9px;height:9px;margin-left:-5px}
 .paneel,.veld{user-select:none;-webkit-user-select:none}
@@ -275,11 +268,11 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .film{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#0c151c,#27303a 24%,#6b3d2c 40%,#d98243 47%,#5b3526 48%,#22262a 62%,#191512)}
 .film>.doek{position:absolute;inset:0;animation:opkomst 1.4s ease-out both}@keyframes opkomst{from{opacity:0}}
 .film::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(8,13,18,.62),rgba(8,13,18,0) 26%,rgba(12,10,9,0) 52%,rgba(12,10,9,.82) 82%,rgba(12,10,9,.94))}
-.film .titel{position:relative;z-index:2;text-align:center;padding:calc(env(safe-area-inset-top) + clamp(18px,calc(var(--vh)*4),38px)) 16px 0;pointer-events:none}
+.film .titel{position:relative;z-index:2;text-align:center;padding:calc(var(--st) + clamp(18px,calc(var(--vh)*4),38px)) 16px 0;pointer-events:none}
 .film .titel p{font:700 13px/18px Barlow,sans-serif;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:#f0c590;text-shadow:0 1px 6px rgba(0,0,0,.7);animation:titelin 1s .5s ease-out both}
 .film .titel h1{font-size:clamp(46px,14.6vw,64px);line-height:1.08;letter-spacing:.02em;color:#f4e4bd;background:linear-gradient(#fff6dc 18%,#f0d7a0 52%,#c98a4b 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 1px rgba(20,8,4,.75)) drop-shadow(0 8px 18px rgba(0,0,0,.45));animation:titelin 1.5s cubic-bezier(.16,.8,.3,1) both}
 @keyframes titelin{from{opacity:0;transform:scale(1.14)}}
-.film .bevel{position:relative;z-index:2;width:100%;max-width:472px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom) + 8px);display:flex;flex-direction:column;gap:12px;animation:bevelin .55s var(--zacht)}@keyframes bevelin{from{transform:translateY(26px)}}
+.film .bevel{position:relative;z-index:2;width:100%;max-width:472px;margin:0 auto;padding:0 16px calc(var(--sb) + 8px);display:flex;flex-direction:column;gap:12px;animation:bevelin .55s var(--zacht)}@keyframes bevelin{from{transform:translateY(26px)}}
 .ga{width:100%;min-height:72px;border-radius:20px;padding:10px 20px;display:flex;align-items:center;gap:14px;text-align:left;color:#231806;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#f4d27a,#dcab45 55%,#c58f2c);box-shadow:0 1.5px 0 rgba(255,246,214,.85) inset,0 -1px 0 rgba(90,55,10,.5) inset,0 5px 0 #7d5717,0 14px 30px rgba(0,0,0,.5),0 0 34px rgba(255,160,60,.28);transition:box-shadow .12s}
 .ga .tk{flex:1;min-width:0}.ga b{display:block;font:700 25px/29px Stencil,Georgia,serif;letter-spacing:.015em}.ga .tk span{display:block;font-size:15px;line-height:19px;font-weight:700;color:#4a3209;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ga::before{content:"";position:absolute;z-index:-1;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,250,225,.6),rgba(255,255,255,0));transform:translateX(-140%) skewX(-18deg);animation:glans 6s 1.6s ease-in-out 4}@keyframes glans{0%{transform:translateX(-140%) skewX(-18deg)}22%,100%{transform:translateX(420%) skewX(-18deg)}}
@@ -312,8 +305,8 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 
 /* liggende telefoon: het beeld links, de bediening rechts */
 @media(max-height:500px) and (min-width:640px){#app{max-width:none;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
- .strijd:not(.tegen){display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,46%);grid-template-rows:auto minmax(0,1fr)}.strijd:not(.tegen) .skop{grid-column:1;grid-row:1}.strijd:not(.tegen) .veld,.strijd:not(.tegen) .veld.laag{grid-column:1;grid-row:2;height:100%}.strijd:not(.tegen) .paneel{grid-column:2;grid-row:1/3;margin:0;border-radius:18px 0 0 0}
- .strijd:not(.tegen) .voet{padding:6px 14px 8px}.strijd:not(.tegen) .pk{padding-top:10px}
+ .strijd{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,46%);grid-template-rows:auto minmax(0,1fr)}.strijd .skop{grid-column:1;grid-row:1}.strijd .veld,.strijd .veld.laag{grid-column:1;grid-row:2;height:100%}.strijd .paneel{grid-column:2;grid-row:1/3;margin:0;border-radius:18px 0 0 0}
+ .strijd .voet{padding:6px 14px 8px}.strijd .pk{padding-top:10px}
  .plank.lijf{display:grid;grid-template-columns:minmax(280px,42%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0 14px;padding:10px 0 0 16px}.plank .kaart{height:100%}.plank .kaart.ruim{margin:0}.kaartrand{overflow-y:auto}.kaartrand .chips{margin:0;padding:0 0 4px;flex-wrap:wrap}
  .kop{display:flex;flex-direction:row;align-items:center;gap:16px;padding-top:6px;padding-bottom:6px}.kop>.r{flex:1;min-width:0}.kop>.fase{flex:0 0 42%;margin:0;padding:0}.voet{padding-top:6px;padding-bottom:8px}.voet>.knop,.voet .knop{max-width:520px;margin-left:auto;margin-right:auto}
  .lijf:not(.plank):not(.einde){padding-left:max(16px,calc(50% - 320px));padding-right:max(16px,calc(50% - 320px))}.la{left:50%;right:auto;width:min(640px,100%);margin-left:max(-320px,-50%)}.la .lijf{padding-left:18px;padding-right:18px}}
@@ -338,11 +331,11 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .schouw{justify-content:space-between;overflow:hidden;background:linear-gradient(#3a6a94,#9dbfcc 24%,#ffe0a0 42%,#2b6470 46%,#123a48);animation:none}
 .schouw>.doek{position:absolute;inset:0;animation:opkomst .4s ease-out both}.beurt.schouw canvas{width:100%;height:100%;max-width:none;display:block}
 .schouw::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(10,30,50,.34),rgba(10,30,50,0) 24%,rgba(6,26,34,0) 54%,rgba(6,26,34,.74) 80%,rgba(6,22,30,.9))}
-.opschrift{position:relative;z-index:2;text-align:center;padding:calc(env(safe-area-inset-top) + clamp(16px,calc(var(--vh)*3.6),34px)) 16px 0;pointer-events:none;color:#fff8e6}
+.opschrift{position:relative;z-index:2;text-align:center;padding:calc(var(--st) + clamp(16px,calc(var(--vh)*3.6),34px)) 16px 0;pointer-events:none;color:#fff8e6}
 .opschrift p{font:700 14px/18px Barlow,sans-serif;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;text-shadow:0 1px 5px rgba(8,26,44,.75)}
 .opschrift h1{font-size:clamp(46px,15vw,66px);line-height:1.1;text-shadow:0 2px 0 rgba(8,26,44,.35),0 4px 20px rgba(8,26,44,.55)}
 .opschrift .leus{font-size:16px;line-height:22px;letter-spacing:.01em;text-indent:0;text-transform:none}
-.onder{position:relative;z-index:2;width:100%;max-width:440px;margin:0 auto;padding:0 20px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;gap:12px;color:#fff8e6}
+.onder{position:relative;z-index:2;width:100%;max-width:440px;margin:0 auto;padding:0 20px calc(var(--sb) + 20px);display:flex;flex-direction:column;gap:12px;color:#fff8e6}
 .onder .wie{text-align:center;font-size:18px;line-height:24px;text-shadow:0 1px 6px rgba(4,18,26,.8)}.onder .knop{flex:none;width:100%}.onder .glas{background:rgba(14,34,44,.72);border:0}
 .kasboek{display:flex;gap:10px}.kasboek>div{flex:1;display:flex;align-items:baseline;justify-content:center;gap:8px;padding:10px 8px;border-radius:16px;background:rgba(12,36,46,.6);box-shadow:inset 0 1px 0 rgba(255,248,230,.18)}.kasboek b{font-size:30px;line-height:34px}.kasboek span{font-size:15px;line-height:20px}
 @media(min-width:900px) and (min-height:560px){.schouw{justify-content:center;gap:36px}.opschrift,.onder{width:440px;margin-left:max(48px,calc(50% - 600px));margin-right:0}.opschrift{text-align:left;padding:0 20px}.opschrift p{text-indent:0}.opschrift h1{font-size:88px}.onder{padding-bottom:0}.onder .wie{text-align:left}.schouw::after{background:linear-gradient(90deg,rgba(6,26,38,.78),rgba(6,26,38,.42) 32%,rgba(6,26,38,0) 56%)}}
@@ -376,8 +369,8 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 /* filmbeelden */
 #app:has(.bios){max-width:none}.bios{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(90% 46% at 50% 46%,#4a4f45,#20262b 70%,#14181c)}
 .bios>.doek{position:absolute;inset:0;animation:opkomst .4s ease-out both}.bios canvas{display:block;width:100%;height:100%}
-.bkop{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 16px 0 20px}.bkop h2{font-size:28px;line-height:34px;text-shadow:0 2px 8px rgba(0,0,0,.7)}.bkop .rond{background:rgba(14,20,26,.62)}
-.bvoet{position:relative;z-index:2;width:100%;max-width:440px;margin:0 auto;padding:0 20px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;gap:12px}.bvoet .knop{flex:none}
+.bkop{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--st) + 14px) 16px 0 20px}.bkop h2{font-size:28px;line-height:34px;text-shadow:0 2px 8px rgba(0,0,0,.7)}.bkop .rond{background:rgba(14,20,26,.62)}
+.bvoet{position:relative;z-index:2;width:100%;max-width:440px;margin:0 auto;padding:0 20px calc(var(--sb) + 20px);display:flex;flex-direction:column;gap:12px}.bvoet .knop{flex:none}
 .bvoet .tabs{background:rgba(10,20,28,.82)}.bvoet .tabs button:not(.nu){color:#f3ead2}
 /* landteken in plaats van de landnaam */
 .embleem{display:flex;justify-content:center}.embleem .teken{border-radius:50%;box-shadow:0 0 0 2.5px #f6ead0,0 0 0 4px rgba(20,24,30,.55),0 8px 22px rgba(4,12,24,.55)}.opschrift .embleem{margin:9px 0 9px;animation:embleem .7s var(--bots) both}@keyframes embleem{from{transform:scale(.6);opacity:0}}
@@ -402,7 +395,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 }
 @supports not selector(::-webkit-scrollbar){*{scrollbar-color:rgba(240,232,210,.3) transparent}.lijf,.la,.kaartrand{scrollbar-width:thin}}
 /* geluid aan of uit op het beginscherm */
-.mute{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 8px);color:#f3ead2;opacity:.5;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6));transition:opacity .25s}.mute:focus-visible,.mute:hover{opacity:.95}.mute.uit{opacity:.72}
+.mute{position:absolute;z-index:3;top:calc(var(--st) + 8px);right:calc(env(safe-area-inset-right) + 8px);color:#f3ead2;opacity:.5;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6));transition:opacity .25s}.mute:focus-visible,.mute:hover{opacity:.95}.mute.uit{opacity:.72}
 .fan{text-wrap:balance}@media(max-width:419px){.landrij button{letter-spacing:-.02em}}
 /* wat is nieuw: per functie een klein filmdecor met de tekst erin */
 .nieuws{display:grid;gap:12px;flex:none}.nwk{position:relative;display:block;width:100%;height:124px;border-radius:20px;overflow:hidden;text-align:left;color:#fbf1d8;box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 6px 16px rgba(0,0,0,.35);isolation:isolate;transition:transform .35s var(--bots)}.nwk[data-druk]{transform:scale(.975)}
@@ -456,6 +449,14 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .tabs:has(button:nth-of-type(4)) button{font-size:13px;letter-spacing:-.2px}
 .paneel .onder:has(.vlucht) .tekst{min-height:44px;padding:0 13px;border-radius:22px;border:1.5px solid rgba(243,234,210,.38);color:var(--inkt);font-size:15px}.paneel .onder:has(.vlucht){margin-top:2px;padding:0 8px 4px}.geenvlucht{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;color:var(--dof)}
 
+/* tegenover elkaar: het hele scherm draait als één blad. De veilige randen van het toestel draaien niet mee, dus die wisselen van kant */
+:root{--boven:env(safe-area-inset-top,0px);--st:var(--boven);--sb:env(safe-area-inset-bottom,0px)}
+#app.overkant,.geest.overkant{transform:rotate(180deg);--st:env(safe-area-inset-bottom,0px);--sb:var(--boven)}
+.draait{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--dr) 42%,#101215),#101215 72%)}.draait #app{border-radius:30px;box-shadow:0 24px 60px rgba(0,0,0,.6);will-change:transform}
+.draaier{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-tap-highlight-color:transparent}.draaier .dm{will-change:transform}
+.dmk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:204px;height:204px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#343a42,#1b1e22 78%);box-shadow:0 0 0 2px var(--goud),0 0 0 7px rgba(20,22,25,.9),0 18px 40px rgba(0,0,0,.6)}.dmk b{font:700 20px/24px Stencil,Georgia,serif;letter-spacing:.02em;color:var(--inkt);white-space:nowrap}
+.la{max-height:min(92%,calc(100% - var(--st) - 8px))}.la>.lijf:last-child{padding-bottom:max(24px,calc(var(--sb) + 14px))}
+
 /* Campagnes: alleen wat een missie extra nodig heeft, de rest komt uit stijl.css. Alles begint met .n- of staat onder .mis (#app krijgt die klasse zolang een missie open is), zodat gewone schermen er niets van merken. */
 .n-zee{flex:1;min-height:0;position:relative;overflow:hidden;background:#17303e}
 .n-kaart{position:absolute;left:50%;top:50%;width:390px;height:447px;transform:translate(-50%,-50%)}
@@ -484,7 +485,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .n-tellers{display:flex;gap:6px;padding:6px 12px 0}.n-teller{flex:1;min-width:0;max-width:124px;background:var(--bg);border-radius:14px;display:flex;flex-direction:column;align-items:center;padding-top:4px;color:var(--dof)}.n-teller.aan{box-shadow:0 0 0 1.5px var(--goud) inset;color:var(--inkt)}
 .n-kop{display:flex;flex-direction:column;align-items:center;width:100%;font-size:14px;line-height:20px}.n-kop b{font-size:19px;color:var(--inkt)}.n-teller>div{display:flex;width:100%;justify-content:space-between}.n-teller .rond{flex:1;min-width:0;height:40px;min-height:40px}.n-teller .ico{width:20px;height:20px}.n-uit{color:#5d666f}
 .n-ruim{display:flex;align-items:center;gap:10px;padding:8px 16px 0;font-size:14px;color:var(--dof)}.n-ruim .goot{flex:1}.n-ruim.vol{color:#ffb8a3}
-.n-doelen{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}.n-doel{flex:1;min-width:0;min-height:52px;border-radius:18px;border:1px solid var(--lijn);color:#8d959d;line-height:18px;padding:4px}.n-doel b,.n-doel small{display:block}.n-doel b{font-size:15px}.n-doel small{font-size:13px}.n-doel.kan{background:linear-gradient(#e6c062,#cda23c);color:#1d2024;border:0;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 3px 0 #8a6a22}
+.n-doelen{display:flex;gap:8px;padding:10px 12px calc(12px + var(--sb))}.n-doel{flex:1;min-width:0;min-height:52px;border-radius:18px;border:1px solid var(--lijn);color:#8d959d;line-height:18px;padding:4px}.n-doel b,.n-doel small{display:block}.n-doel b{font-size:15px}.n-doel small{font-size:13px}.n-doel.kan{background:linear-gradient(#e6c062,#cda23c);color:#1d2024;border:0;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 3px 0 #8a6a22}
 .n-orders{display:flex;flex-direction:column;gap:6px;max-height:118px;overflow-y:auto}.n-order{display:flex;align-items:center;gap:10px;text-align:left;background:var(--bg);border-radius:14px;padding:6px 14px;min-height:48px;flex:none}.n-order span{flex:1;min-width:0}.n-order b,.n-order small{display:block;line-height:18px}.n-order small{font-size:14px;color:var(--dof)}
 .n-ai{flex:1;padding:4px 16px 0;max-height:132px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:20px}.n-ai p{animation:n-op .3s ease-out}@keyframes n-op{from{opacity:0;transform:translateY(8px)}}
 .n-kas{display:flex;align-items:baseline;gap:4px}.n-kas b{font-size:24px;line-height:28px}.n-kas small{font-size:13px}
@@ -493,8 +494,8 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 @media(max-width:899px){.mis .strijd .veld.laag{height:clamp(190px,calc(var(--vh)*42),420px)}}.mis .paneel .onder.n-onder{padding:0;margin:-8px 0 6px;max-width:none}.n-plat{display:flex;justify-content:space-between;align-items:center;height:100%;padding:34px 12px 10px}.n-plat>div{display:flex;flex-wrap:wrap;width:46%}
 .n-start{position:absolute;inset:0;display:flex;flex-direction:column;background:#1d2024;overflow-y:auto}
 .n-held{flex:1 1 200px;min-height:170px;position:relative;background:linear-gradient(#b9c6c4 0,#8ba3a8 34%,#4c6872 60%,#2b3b40)}.n-held::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,28,32,.62),rgba(20,28,32,0) 46%,rgba(29,32,36,0) 72%,#1d2024)}.n-held canvas{position:absolute;inset:0}
-.n-titel{position:absolute;left:0;right:0;top:calc(18px + env(safe-area-inset-top));text-align:center;pointer-events:none;text-shadow:0 2px 12px rgba(0,0,0,.6)}.n-titel h1{font-size:clamp(44px,14vw,60px);line-height:1.1;color:#fff2d2}.n-titel p{font-weight:700;font-size:16px;color:#f4dfae}
-.n-blok{flex:none;width:100%;max-width:520px;margin:0 auto;padding:4px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}.n-blok .knop{flex:none}.n-doelt{font-size:16px;line-height:22px;padding:0 2px 4px}
+.n-titel{position:absolute;left:0;right:0;top:calc(18px + var(--st));text-align:center;pointer-events:none;text-shadow:0 2px 12px rgba(0,0,0,.6)}.n-titel h1{font-size:clamp(44px,14vw,60px);line-height:1.1;color:#fff2d2}.n-titel p{font-weight:700;font-size:16px;color:#f4dfae}
+.n-blok{flex:none;width:100%;max-width:520px;margin:0 auto;padding:4px 16px calc(18px + var(--sb));display:flex;flex-direction:column;gap:10px}.n-blok .knop{flex:none}.n-doelt{font-size:16px;line-height:22px;padding:0 2px 4px}
 .n-keus{display:flex;align-items:center;gap:14px;min-height:68px;border-radius:20px;padding:8px 14px 8px 16px;text-align:left;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 4px 0 rgba(0,0,0,.4)}.n-keus.gal{background:linear-gradient(90deg,#6b5b49,#4a6128)}.n-keus.de{background:linear-gradient(#66707b,#4f5862)}.n-keus.sam{background:linear-gradient(90deg,#6b5b49,#58616b)}.n-keus .tk{flex:1;min-width:0}.n-keus b{display:block;font:700 21px/25px Stencil,Georgia,serif}.n-keus small{display:block;font-size:15px;line-height:19px}.n-tk{display:flex;width:56px;justify-content:center}.n-tk .teken+.teken{margin-left:-12px}
 .n-lessen{display:flex;flex-direction:column;gap:8px}.n-lessen h2{font-size:22px;margin-top:6px}.n-les{display:flex;gap:12px;background:var(--vlak);border-radius:16px;padding:12px 14px;font-size:15.5px;line-height:21px}.n-les .ico{flex:none;margin-top:1px}.n-les.goed .ico{color:#9fd07c}.n-les.beter .ico{color:var(--goud)}.n-les p{color:#d5d5cd}
 @media(min-width:700px){.n-paneel,.n-blok{width:100%;max-width:560px;margin-left:auto;margin-right:auto}}
@@ -514,8 +515,8 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .n-wk{display:flex;align-items:center;gap:4px;width:100%;padding:0 4px;text-align:left;min-height:38px}.n-wk span{min-width:0}.n-wk b,.n-wk small{display:block;font-size:13px;line-height:16px;white-space:nowrap}.n-wk small{color:var(--dof)}
 .n-waar>div{display:flex;align-items:center}.n-waar>div .rond{flex:1;min-width:0;height:34px;min-height:34px}.n-waar>div b{width:22px;text-align:center;font-size:18px}
 .n-info{display:flex;align-items:center;gap:6px;padding:0 4px 0 16px;font-size:14px;line-height:18px;color:var(--dof);min-height:36px}.n-info span{flex:1}.n-info .tekst{color:var(--goud);padding:0 12px;min-height:36px}
-.n-paneel .voet{padding:8px 12px calc(12px + env(safe-area-inset-bottom))}.n-plek.hoog .voet .knop:not(:only-child){padding:0 14px}
-.n-brief{position:absolute;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column}.n-brief .lijf{flex:1;min-height:0;overflow-y:auto;padding-top:calc(18px + env(safe-area-inset-top));gap:6px}.n-brief h1{font-size:32px;line-height:38px}.n-brief h2{font-size:19px;line-height:24px;margin-top:10px}.n-bd{font-size:17px;line-height:24px}
+.n-paneel .voet{padding:8px 12px calc(12px + var(--sb))}.n-plek.hoog .voet .knop:not(:only-child){padding:0 14px}
+.n-brief{position:absolute;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column}.n-brief .lijf{flex:1;min-height:0;overflow-y:auto;padding-top:calc(18px + var(--st));gap:6px}.n-brief h1{font-size:32px;line-height:38px}.n-brief h2{font-size:19px;line-height:24px;margin-top:10px}.n-bd{font-size:17px;line-height:24px}
 .n-br{display:flex;align-items:center;gap:10px;background:var(--vlak);border-radius:12px;padding:3px 12px;min-height:42px}.n-bw{display:flex;align-items:center;gap:8px;width:102px;flex:none;font-weight:700;font-size:14.5px}.n-br .wie{display:flex;flex-wrap:wrap;gap:0 8px}.n-br .lg{display:flex;align-items:center;gap:2px;font-weight:700}
 .n-stappen{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:5px;font-size:15.5px;line-height:21px}
 .n-rk .tk{flex:1}.n-rk .zin{display:block;font-size:14px;line-height:18px;color:var(--dof)}.mis .pk .tk .zin{display:block;font-size:14px;line-height:18px}
@@ -555,7 +556,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 
 /* beginscherm: knop Campagnes en het scherm met de missies */
 .slag.camp{background:radial-gradient(circle at 8px 8px,#cdd3a6 0 .7px,#1a1f0e 1.300px 2.400px,rgba(0,0,0,0) 3px),radial-gradient(circle at calc(100% - 8px) 8px,#cdd3a6 0 .7px,#1a1f0e 1.300px 2.400px,rgba(0,0,0,0) 3px),radial-gradient(circle at 8px calc(100% - 8px),#cdd3a6 0 .7px,#1a1f0e 1.300px 2.400px,rgba(0,0,0,0) 3px),radial-gradient(circle at calc(100% - 8px) calc(100% - 8px),#cdd3a6 0 .7px,#1a1f0e 1.300px 2.400px,rgba(0,0,0,0) 3px),radial-gradient(110% 90% at 28% 0,rgba(214,224,150,.34),rgba(214,224,150,0) 62%),var(--borstel),linear-gradient(#6c7a42,#4f5c2f 55%,#3a4522);box-shadow:0 0 0 1px #454f28,0 1.500px 0 rgba(222,230,180,.5) inset,-1.500px -2px 0 rgba(0,0,0,.4) inset,0 5px 0 1px #4a5630,0 14px 26px rgba(0,0,0,.5)}.slag.camp[data-druk]{box-shadow:0 0 0 1px #454f28,0 1px 0 1px rgba(222,230,180,.35) inset,0 1px 0 1px #4a5630,0 3px 8px rgba(0,0,0,.45)}
-.n-terug{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:3;background:rgba(20,24,28,.55)}.n-terug .ico{transform:rotate(180deg)}
+.n-terug{position:absolute;left:10px;top:calc(10px + var(--st));z-index:3;background:rgba(20,24,28,.55)}.n-terug .ico{transform:rotate(180deg)}
 .campk{display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px;border-radius:20px;background:rgba(20,26,30,.86);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 0 0 1px rgba(243,212,138,.3),0 10px 28px rgba(0,0,0,.45)}
 .campr{display:flex;align-items:center;gap:12px;text-align:left;width:100%}.campr .tk{flex:1;min-width:0}.campr small,.campr b,.campr .tk span{display:block}.campr small{font-size:14px;line-height:18px;color:#f0c590;font-weight:700}.campr b{font:700 26px/31px Stencil,Georgia,serif}.campr .tk span{font-size:15px;line-height:20px;color:#dcdcd4}.campl{display:flex;flex-direction:column;gap:5px}
 .camps .knop.goud{flex:none}
@@ -571,12 +572,13 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 /* lange wapennaam op een smal scherm: vrij van het aantal */
 @media (max-width:389px){.wapk{left:136px;gap:3px;padding:0 7px 0 5px;font-size:12px;letter-spacing:-.01em}}
 /* liggende telefoon: titel linksboven, zodat het gevecht op de stafkaart vrij blijft */
-@media(max-height:480px) and (min-width:600px){.camps{align-items:flex-end}.camps .titel{align-self:flex-start;text-align:left;padding:14px 16px 0 64px}.camps .titel p{text-indent:0}.camps .titel h1{font-size:40px}.camps .bevel{width:320px;padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}}
+@media(max-height:480px) and (min-width:600px){.camps{align-items:flex-end}.camps .titel{align-self:flex-start;text-align:left;padding:14px 16px 0 64px}.camps .titel p{text-indent:0}.camps .titel h1{font-size:40px}.camps .bevel{width:320px;padding-bottom:calc(var(--sb) + 14px)}}
 
 /* Wat is nieuw: stafkaart met pijl */
 .nwb-camp{background:linear-gradient(rgba(70,80,80,.3) 1px,rgba(0,0,0,0) 1px) 0 0/38px 38px,linear-gradient(90deg,rgba(70,80,80,.3) 1px,rgba(0,0,0,0) 1px) 0 0/38px 38px,#a9bdb6}.nwb-camp .kust{left:30%;right:-20px;bottom:-34px;height:78px;border-radius:46% 54% 0 0/70% 52% 0 0;background:#d9cba0;box-shadow:0 0 0 2px #5d5a42,0 0 0 12px rgba(207,217,201,.8)}.nwb-camp .pijl{right:76px;top:6px}.nwb-camp .a{right:58px;bottom:0}.nwb-camp .b{right:2px;top:6px}
 
 @media (display-mode:standalone),(display-mode:fullscreen){:root{--vh:1vh}html,body,#app{height:100vh}}
+@supports(-webkit-touch-callout:none){@media (display-mode:standalone),(display-mode:fullscreen){:root{--boven:calc(env(safe-area-inset-top,0px) + min(env(safe-area-inset-top,0px),18px))}}}
 </style>
 </head>
 <body>
@@ -905,6 +907,45 @@ var FL = typeof FL === 'undefined' ? {} : FL;
   FL.skin = { haal: haal, VERF: VERF };
 })();
 
+/* Het hele scherm draait als één blad naar wie aan zet is, voor spelers die tegenover elkaar zitten.
+   Eerst draait het oude beeld weg; halverwege, als het schuin staat, komt het nieuwe scherm erin. */
+var FL = typeof FL === 'undefined' ? {} : FL;
+(function () {
+  'use strict';
+  var D = { om: false }, DUUR = 1000, WISSEL = 235, bezig = null, traag = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  function veer(t) { var z = 0.78, w = 7.6, s = Math.sqrt(1 - z * z), d = w * s * t; return 1 - Math.exp(-z * w * t) * (Math.cos(d) + z / s * Math.sin(d)); } // uitgerekte veer: rustig weg, klein stukje te ver, terug
+  function beelden(van, blad) { // draaihoek als veer, met onderweg een lichte verkleining
+    var u = [], n = 48; for (var i = 0; i <= n; i++) { var q = i === n ? 1 : veer(i / n * DUUR / 1000), k = blad ? 1 - 0.33 * Math.pow(Math.sin(Math.PI * Math.min(1, q)), 0.85) : 1; u.push({ transform: 'rotate(' + (van + 180 * q).toFixed(2) + 'deg) scale(' + k.toFixed(4) + ')' }); } return u;
+  }
+  function stand(el, om) { D.om = om; el.classList.toggle('overkant', om); var g = document.querySelector('.geest'); if (g) g.classList.toggle('overkant', om); }
+  // -1 als het scherm op zijn kop staat: vermenigvuldig er de verplaatsing van een vinger mee
+  D.kant = function () { return D.om ? -1 : 1; };
+  D.bezig = function () { return !!bezig; };
+  D.wacht = function () { return !!bezig && !bezig.gewisseld(); }; // het oude beeld draait nog weg
+  D.direct = function (el, om) { if (bezig) bezig.klaar(true); if (D.om !== om) stand(el, om); };
+  // teken: het nieuwe scherm tekenen. merk: het landteken met naam, als element
+  D.naar = function (el, om, merk, kleur, teken, na) {
+    var rust = traag && traag.matches, t0 = performance.now(), n = bezig = {}, laag = document.createElement('div'), blok = document.createElement('div'), anim = [], gewisseld = false, duur = rust ? 620 : DUUR, k1, k2;
+    laag.className = 'draaier' + (rust ? ' rust' : ''); blok.className = 'dm'; blok.appendChild(merk); laag.appendChild(blok); document.body.appendChild(laag); document.body.classList.add('draait'); document.body.style.setProperty('--dr', kleur);
+    function speel(e, b, o) { var a = e.animate(b, Object.assign({ duration: duur, fill: 'both', easing: 'linear' }, o)); anim.push(a); return a; }
+    function wissel() { if (gewisseld) return; gewisseld = true; clearTimeout(k1); stand(el, om); teken(); }
+    function klaar(kaal) { if (bezig !== n) return; bezig = null; clearTimeout(k2); wissel(); anim.forEach(function (a) { a.cancel(); }); laag.remove(); document.body.classList.remove('draait'); if (kaal !== true && na) na(); }
+    n.klaar = klaar; n.gewisseld = function () { return gewisseld; };
+    if (rust) { // minder beweging: niets draait, het beeld vervaagt rustig en komt andersom terug
+      speel(el, [{ opacity: 1 }, { opacity: 0, offset: 0.4 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }]); speel(blok, [{ opacity: 0 }, { opacity: 1, offset: 0.35 }, { opacity: 1, offset: 0.65 }, { opacity: 0 }]);
+    } else {
+      var van = om ? 0 : 180; speel(el, beelden(van, true)); speel(blok, beelden(van, false));
+      speel(merk, [{ opacity: 0, transform: 'scale(.55)' }, { opacity: 1, transform: 'scale(1.06)', offset: 0.2, easing: 'ease-in-out' }, { opacity: 1, transform: 'scale(1)', offset: 0.34 }, { opacity: 1, transform: 'scale(1)', offset: 0.6, easing: 'ease-in' }, { opacity: 0, transform: 'scale(1.14)', offset: 0.84 }, { opacity: 0, transform: 'scale(1.14)' }], { easing: 'linear' });
+      speel(laag, [{ backgroundColor: 'rgba(16,18,21,0)' }, { backgroundColor: 'rgba(16,18,21,.5)', offset: 0.22 }, { backgroundColor: 'rgba(16,18,21,.42)', offset: 0.55 }, { backgroundColor: 'rgba(16,18,21,0)' }]);
+    }
+    k1 = setTimeout(wissel, rust ? 280 : WISSEL); k2 = setTimeout(klaar, duur);
+    // de laag vangt elke tik, zodat er tijdens het draaien niets gekozen wordt. Een bewuste tik maakt de draai sneller af.
+    laag.addEventListener('click', function () { var t = performance.now() - t0; if (t < 260 || n.vlug) return; n.vlug = true; wissel(); anim.forEach(function (a) { a.playbackRate = 3; }); clearTimeout(k2); k2 = setTimeout(klaar, Math.max(60, (duur - t) / 3)); });
+  };
+  document.addEventListener('keydown', function (e) { if (bezig && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) { e.preventDefault(); e.stopPropagation(); } }, true);
+  FL.draai = D;
+})();
+
 /* Panelen die weggaan: ze glijden kort en verend omlaag terwijl het scherm eronder al werkt. Omlaag vegen sluit ze ook. */
 var FL = typeof FL === 'undefined' ? {} : FL;
 (function () {
@@ -923,9 +964,9 @@ var FL = typeof FL === 'undefined' ? {} : FL;
     start: function (w) {
       wortel = w; geest = document.createElement('div'); geest.className = 'geest'; geest.setAttribute('aria-hidden', 'true'); document.body.appendChild(geest);
       w.addEventListener('scroll', function (e) { var p = e.target.closest && e.target.closest('.la'); if (p && e.target.classList.contains('lijf')) p.dataset.rol = e.target.scrollTop; }, true);
-      w.addEventListener('touchstart', function (e) { var p = e.target.closest('.la'), t = e.touches[0]; sleep = null; if (!p || e.touches.length > 1 || e.target.closest('.kaart.ruim,input,textarea,[data-houd]')) return; sleep = { p: p, l: p.querySelector('.lijf'), kop: !!e.target.closest('.lk'), x: t.clientX, y: t.clientY, d: 0, aan: false, v: 0, t: e.timeStamp }; }, { passive: true });
+      w.addEventListener('touchstart', function (e) { var p = e.target.closest('.la'), t = e.touches[0]; sleep = null; if (!p || e.touches.length > 1 || e.target.closest('.kaart.ruim,input,textarea,[data-houd]')) return; sleep = { p: p, l: p.querySelector('.lijf'), kop: !!e.target.closest('.lk'), x: t.clientX, y: t.clientY, d: 0, o: FL.draai.kant(), aan: false, v: 0, t: e.timeStamp }; }, { passive: true });
       w.addEventListener('touchmove', function (e) {
-        var s = sleep; if (!s) return; var t = e.touches[0], dy = t.clientY - s.y, dx = t.clientX - s.x;
+        var s = sleep; if (!s) return; var t = e.touches[0], dy = (t.clientY - s.y) * s.o, dx = t.clientX - s.x;
         if (!s.aan) { if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) || dy < -6 || (!s.kop && s.l && s.l.scrollTop > 0)) { sleep = null; return; } if (dy < 9) return; s.aan = true; s.y = t.clientY; s.g = wortel.querySelector('.gaas'); s.p.style.animation = 'none'; dy = 0; }
         if (e.cancelable) e.preventDefault(); dy = Math.max(0, dy); var dt = Math.max(1, e.timeStamp - s.t); s.v = s.v * 0.5 + (dy - s.d) / dt * 0.5; s.d = dy; s.t = e.timeStamp; s.p.style.transform = 'translateY(' + dy.toFixed(1) + 'px)'; if (s.g) { s.g.style.animation = 'none'; s.g.style.opacity = Math.max(0.15, 1 - dy / s.p.offsetHeight); }
       }, { passive: false });
@@ -955,7 +996,7 @@ var FL = typeof FL === 'undefined' ? {} : FL;
 (function () {
   'use strict';
   var W = { kan: false, stand: '', op: null }, N = typeof navigator !== 'undefined' ? navigator.serviceWorker : null, gekeken = 0, UUR = 3600000, zoekt = null, rust = 0;
-  W.nu = 'e836b6b1c5'; W.dag = '2 januari 2027'; // vult bouw/los.js in
+  W.nu = '76cd0871ff'; W.dag = '2 januari 2027'; // vult bouw/los.js in
   function naar(s) { if (W.stand === 'nieuw' || W.stand === s) return; W.stand = s; if (W.op) W.op(s); clearTimeout(rust); if (s === 'actueel' || s === 'geen') rust = setTimeout(function () { naar(''); }, 60000); } // nieuw blijft nieuw tot je bijwerkt
   function vraag() { if (N && N.controller) N.controller.postMessage('versie'); }
   // stand: '' = nog niet gekeken, zoekt, actueel, nieuw, geen (geen internet)
@@ -1706,7 +1747,7 @@ var FL = typeof FL === 'undefined' ? {} : FL;
       doek.addEventListener('webglcontextlost', function (e) { e.preventDefault(); V.ok = false; cancelAnimationFrame(loopt); loopt = 0; });
       doek.addEventListener('webglcontextrestored', function () { V.doek = null; V.start(doek); wek(); });
       var px = 0; doek.addEventListener('pointerdown', function (e) { if (!modus || !modus.draai) return; sleep = 1; px = e.clientX; try { doek.setPointerCapture(e.pointerId); } catch (x) { /* mag ontbreken */ } });
-      doek.addEventListener('pointermove', function (e) { if (!sleep) return; demp = (e.clientX - px) * 0.012; draai += demp; px = e.clientX; wek(); });
+      doek.addEventListener('pointermove', function (e) { if (!sleep) return; demp = (e.clientX - px) * 0.012 * FL.draai.kant(); draai += demp; px = e.clientX; wek(); });
       ['pointerup', 'pointercancel'].forEach(function (t) { doek.addEventListener(t, function () { sleep = 0; }); });
     }
     return V.ok;
@@ -2014,7 +2055,7 @@ var FL = typeof FL === 'undefined' ? {} : FL;
     if (c.contains('rond') || c.contains('tekst')) return { sx: 0.84, sy: 0.84, rek: 1 }; if (c.contains('hoofd') || c.contains('regel')) return { sx: 0.975, sy: 0.96 }; if (c.contains('opst')) return { sx: 0.975, sy: 0.965 }; return { sx: 1, sy: 0.92 };
   }
   function in_(el, x, y) {
-    los(); var q = soort(el), b = el.getBoundingClientRect(); druk = { el: el, q: q, x: x, y: y, om: el.closest('.draai') ? -1 : 1 }; el.setAttribute('data-druk', '');
+    los(); var q = soort(el), b = el.getBoundingClientRect(); druk = { el: el, q: q, x: x, y: y, om: FL.draai.kant() }; el.setAttribute('data-druk', '');
     if (el.classList.contains('knop')) { var px = b.width ? (x - b.left) / b.width * 100 : 50, py = b.height ? (y - b.top) / b.height * 100 : 50; if (druk.om < 0) { px = 100 - px; py = 100 - py; } el.style.setProperty('--px', px.toFixed(0) + '%'); el.style.setProperty('--py', py.toFixed(0) + '%'); }
     V.zet(el, q, { sx: (q.sx - 1) * 22, sy: (q.sy - 1) * 22 }, 900, 42); // de stoot zorgt dat ook een heel korte tik zichtbaar indeukt
   }
@@ -2069,12 +2110,12 @@ var FL = typeof FL === 'undefined' ? {} : FL;
 
   document.addEventListener('pointerdown', function (e) {
     if (!mag || e.button || greep || !strijd || !e.target.closest) return; if (!strijd.contains(e.target) || !e.target.closest('.paneel,.veld')) return;
-    var pl = e.target.closest('.pl'); if (pl && pl.style.touchAction !== 'none' && e.pointerType !== 'mouse') return; greep = { id: e.pointerId, x: e.clientX, y: e.clientY, p: p, ly: e.clientY, lt: e.timeStamp, s: 0, sleep: false };
+    var pl = e.target.closest('.pl'); if (pl && pl.style.touchAction !== 'none' && e.pointerType !== 'mouse') return; greep = { id: e.pointerId, x: e.clientX, y: e.clientY, p: p, k: FL.draai.kant(), ly: e.clientY, lt: e.timeStamp, s: 0, sleep: false };
   }, true);
   document.addEventListener('pointermove', function (e) {
-    if (!greep || e.pointerId !== greep.id) return; var dy = e.clientY - greep.y, dx = e.clientX - greep.x;
+    if (!greep || e.pointerId !== greep.id) return; var dy = (e.clientY - greep.y) * greep.k, dx = e.clientX - greep.x;
     if (!greep.sleep) { if (Math.abs(dy) < 9 || Math.abs(dy) < Math.abs(dx) * 1.2) return; greep.sleep = true; greep.y = e.clientY; greep.p = p; dy = 0; v = 0; clearTimeout(tijd); meet(); FL.basis.los(); window.dispatchEvent(new Event('blur')); }
-    var q = greep.p - dy, dt = Math.max(1, e.timeStamp - greep.lt); greep.s = greep.s * 0.4 + (greep.ly - e.clientY) / dt * 1000 * 0.6; greep.ly = e.clientY; greep.lt = e.timeStamp;
+    var q = greep.p - dy, dt = Math.max(1, e.timeStamp - greep.lt); greep.s = greep.s * 0.4 + (greep.ly - e.clientY) * greep.k / dt * 1000 * 0.6; greep.ly = e.clientY; greep.lt = e.timeStamp;
     if (q > max) q = max + 46 * (q - max) / (q - max + 90); else if (q < 0) q = -22 * -q / (-q + 90); p = q; zet(); if (e.cancelable) e.preventDefault();
   }, { capture: true, passive: false });
   function klaar(e) {
@@ -2174,7 +2215,7 @@ var FL = typeof FL === 'undefined' ? {} : FL;
     for (i = 0; i < nu.length; i++) { var d = nu[i].d || maak(nu[i], svg), plek = el.childNodes[i]; if (plek !== d) el.insertBefore(d, plek || null); }
   }
   var vorig = []; B.teken = function (wortel, lijst) { lap(wortel, vorig, lijst, false); vorig = lijst; };
-  B.h = h;
+  B.h = h; B.maak = function (v) { return maak(v); };
   // vasthouden telt door, een tik telt één keer
   var houdt = null; function los() { if (houdt) { clearTimeout(houdt.t); houdt = null; } }
   B.los = los;
@@ -2289,6 +2330,7 @@ opstel: { v: 'M2.300 10.300L8 8.200v11.700l-5.700 2.100zM16 10.300l5.700-2.100v1
     if (n === 'tik') { blaas(0, 0.03, 0.10, 2600, 2); } else if (n === 'eraf') { blaas(0, 0.05, 0.16, 900, 1.5); toon(190, 0, 0.09, 0.05, 'triangle', 90); } else if (n === 'nee') { toon(150, 0, 0.1, 0.06, 'square', 120); }
     else if (n === 'dobbel') { for (i = 0; i < Math.min(18, 5 + x * 2); i++) blaas(0.06 + Math.pow(i / 18, 1.25) * 0.9 + Math.random() * 0.04, 0.035, 0.26 * (1 - i / 26), 1700 + Math.random() * 1700, 3); }
     else if (n === 'steen') { blaas(0, 0.04, 0.24, 1500 + Math.random() * 900, 2.5); blaas(0.05, 0.03, 0.1, 2300, 3); } else if (n === 'raak') { var hz = 440 * Math.pow(2, Math.min(x, 12) / 12); toon(hz, 0.03, 0.22, 0.09, 'triangle'); toon(hz * 2, 0.03, 0.14, 0.03, 'sine'); toon(110, 0.03, 0.14, 0.16, 'sine', 60); }
+    else if (n === 'zwaai') { var c = ctx(); if (!c) return; var s = c.createBufferSource(), g = c.createGain(), b = c.createBiquadFilter(), q = c.currentTime; s.buffer = ruis; b.type = 'bandpass'; b.Q.value = 1.1; b.frequency.setValueAtTime(320, q); b.frequency.exponentialRampToValueAtTime(1500, q + 0.26); b.frequency.exponentialRampToValueAtTime(420, q + 0.6); g.gain.setValueAtTime(0.0001, q); g.gain.exponentialRampToValueAtTime(0.13, q + 0.24); g.gain.exponentialRampToValueAtTime(0.0001, q + 0.6); s.connect(b); b.connect(g); g.connect(c.destination); s.start(q); s.stop(q + 0.65); blaas(0.56, 0.07, 0.12, 420, 0.9); } // een blad dat over tafel draait en neerkomt
     else if (n === 'munt') { toon(1240, 0, 0.09, 0.05, 'triangle'); toon(1660, 0.06, 0.16, 0.05, 'triangle'); } else if (n === 'stempel') { blaas(0, 0.12, 0.5, 300, 0.7); toon(95, 0, 0.16, 0.3, 'sine', 50); }
     else if (n === 'fanfare') { [392, 523, 659, 784].forEach(function (f, j) { toon(f, j * 0.13, j === 3 ? 0.7 : 0.16, 0.07, 'sawtooth'); toon(f / 2, j * 0.13, j === 3 ? 0.7 : 0.16, 0.05, 'square'); }); } else if (n === 'beurt') { for (i = 0; i < 6; i++) blaas(i * 0.075, 0.06, 0.13 + i * 0.03, 1500, 0.9); toon(392, 0.48, 0.5, 0.06, 'sawtooth'); toon(587, 0.48, 0.5, 0.05, 'sawtooth'); } else if (n === 'treur') { [330, 311, 262].forEach(function (f, j) { toon(f, j * 0.2, 0.35, 0.06, 'triangle'); }); }
   };
@@ -4164,7 +4206,7 @@ if (typeof module !== 'undefined') module.exports = FL;
   function skop(t, s, f) { return h('div', { class: 'skop', key: 'skop' }, h('div', { class: 'tk' }, typeof t === 'string' ? [h('b', { key: 'b' }, t), h('span', { key: 's', class: 'dof kl' }, s)] : t), h('button', { class: 'rond', 'aria-label': 'Regels', onclick: regels }, B.ico('boek')), h('button', { class: 'rond', 'aria-label': f ? 'Sluiten' : 'Menu', onclick: f || function () { U.la = 'menu'; teken(); } }, B.ico(f ? 'dicht' : 'menu'))); }
   function veldVak(b, w) {
     var a = b ? b.att : w.att || S.land, d = b ? b.def : w.def, A = b ? b.A : w.A, Vv = b ? b.V : w.V, wie = U.bezig ? U.bezig.z : b && actief(b);
-    return h('div', { class: 'veld' + (b && subStap(b) ? ' enkel' + (b.solo ? b.mij : b.stap === 'subV' ? 'V' : 'A') : '') + (w || tegenover() || Object.keys(b.A).length > 4 || Object.keys(b.V).length > 4 ? ' laag' : '') + (b && tegenover() && U.zelf && !U.bezig && b.stap !== 'eind' ? ' klein' : '') + (b && !w && !tegenover() ? ' vrij' : '') + (b && !U.bezig && /^kies/.test(b.stap) && !vreemd(b) ? ' treffer' : '') + (U.bezig && U.bezig.span && /^(wie|rol)$/.test(U.bezig.fase) ? ' span' : ''), style: b ? '--n:' + (b.stap === 'eind' ? (b.mij ? /gevallen|veroverd/.test(b.uit.soort) ? 4.6 : 3 : 3.7) + 1.3 * nogLanden(b).filter(Boolean).length : Math.max(2, Object.keys(b.A).length, Object.keys(b.V).length)) : null, key: 'veld', onclick: function () { if (U.bezig && U.bezig.verder) U.bezig.verder(); else FL.lade.wissel(); } }, V.ok ? D('veldVak') : null, V.ok && !U.la ? h('el', { el: merken, key: 'merken' }) : null, V.ok ? null : h('div', { key: 'plat', style: 'display:flex;justify-content:space-between;align-items:center;height:100%;padding:30px 12px 10px' }, h('div', { class: 'wie', style: 'display:flex;flex-wrap:wrap;width:45%' }, leger(A, a, 60)), h('div', { style: 'display:flex;flex-wrap:wrap;width:45%;justify-content:flex-end' }, leger(Vv, d, 60))),
+    return h('div', { class: 'veld' + (b && subStap(b) ? ' enkel' + (b.solo ? b.mij : b.stap === 'subV' ? 'V' : 'A') : '') + (w || Object.keys(b.A).length > 4 || Object.keys(b.V).length > 4 ? ' laag' : '') + (b && !w ? ' vrij' : '') + (b && !U.bezig && /^kies/.test(b.stap) && !vreemd(b) ? ' treffer' : '') + (U.bezig && U.bezig.span && /^(wie|rol)$/.test(U.bezig.fase) ? ' span' : ''), style: b ? '--n:' + (b.stap === 'eind' ? (b.mij ? /gevallen|veroverd/.test(b.uit.soort) ? 4.6 : 3 : 3.7) + 1.3 * nogLanden(b).filter(Boolean).length : Math.max(2, Object.keys(b.A).length, Object.keys(b.V).length)) : null, key: 'veld', onclick: function () { if (U.bezig && U.bezig.verder) U.bezig.verder(); else FL.lade.wissel(); } }, V.ok ? D('veldVak') : null, V.ok && !U.la ? h('el', { el: merken, key: 'merken' }) : null, V.ok ? null : h('div', { key: 'plat', style: 'display:flex;justify-content:space-between;align-items:center;height:100%;padding:30px 12px 10px' }, h('div', { class: 'wie', style: 'display:flex;flex-wrap:wrap;width:45%' }, leger(A, a, 60)), h('div', { style: 'display:flex;flex-wrap:wrap;width:45%;justify-content:flex-end' }, leger(Vv, d, 60))),
       U.bezig && U.bezig.hs && /^(wie|rol|klaar)$/.test(U.bezig.fase) ? wieKaart(U.bezig, U.bezig.z === 'A' ? a : d) : null, U.bezig && U.bezig.ronde ? h('div', { key: 'rb', class: 'rondeslag', 'aria-hidden': 'true' }, 'Ronde ' + U.bezig.ronde) : null, h('div', { class: 'naamA' + (wie === 'A' ? ' aan' : '') }, B.teken1(a, 18), nm(a)), d ? h('div', { class: 'naamV' + (wie === 'V' ? ' aan' : '') }, B.teken1(d, 18), nm(d)) : null,
       b && b.nu && b.nu.w.length && !subStap(b) && (!U.bezig || U.bezig.fase === 'vuur') && b.stap !== 'eind' ? h('div', { class: 'uitslag', key: 'u' + save.acties.length, 'aria-label': 'Worp' }, b.nu.w.length <= 22 ? b.nu.w.map(function (x, i) { return h('span', { key: i }, steen(x[0], x[1] ? 'raak' : 'mis')); }) : null) : null);
   }
@@ -4247,11 +4289,11 @@ if (typeof module !== 'undefined') module.exports = FL;
   function slotklank(b) { B.klank('stempel'); setTimeout(function () { B.klank((b.mij ? goedAf(b) : /veroverd|gewonnen|schade/.test(b.uit.soort)) ? 'fanfare' : 'treur'); }, 250); B.tril(60); }
   function kanVerder(w) { return { t: 'verlies', weg: w }; }
   function strijd() {
-    var b = S.gevecht, z = actief(b), tegen = tegenover(), draai = tegen && z === 'V', st = b.stap, kz = /^kies/.test(st), worp = /^(aa|bombardement|sub|aan|ver|schade)$/.test(st), P, land = z === 'A' ? b.att : b.def, terug = null, kopt, onder = null, zin = null;
+    var b = S.gevecht, z = actief(b), st = b.stap, kz = /^kies/.test(st), worp = /^(aa|bombardement|sub|aan|ver|schade)$/.test(st), P, land = z === 'A' ? b.att : b.def, terug = null, kopt, onder = null, zin = null;
     var open2 = kz ? b.som - tot(U.weg) : 0, voet = [];
     if (U.bezig) { var bz = U.bezig, wl = bz.z === 'A' ? b.att : b.def, rol = /^(wie|rol|klaar)$/.test(bz.fase), hq = rol && bz.hs ? bz.hs[bz.i] : null, uitk = bz.fase === 'telt' || bz.fase === 'vuur', sh = bz.w && bz.w.stap === 'schade', gl = bz.w ? bz.w.g || [] : M.stenen(b) && /^(aa|bombardement|sub|aan|ver)$/.test(b.stap) ? M.groepen(b) : [];
       P = [h('div', { class: 'pk', key: 'pk' }, B.teken1(wl, 28), h('div', { class: 'tk' }, h('span', { class: 'zin' }, bz.fase === 'weg' ? bz.ronde ? 'Na ronde ' + (bz.ronde - 1) : 'Weg van het bord' : rol && bz.span ? 'Dit kan beslissend zijn' : hq ? nm(wl) + ' gooit ' + mv(hq.n, 'steen', 'stenen') : bz.w.w.length ? (b.solo ? 'Jij' : nm(wl)) + ' gooit ' + mv(bz.w.w.length, 'steen', 'stenen') : (b.solo ? 'Jij' : nm(wl)) + ' schiet'), h('h2', { key: 'h' + (rol ? 'r' + bz.i : bz.fase), class: uitk ? 'uitk' + (bz.w.raak || sh ? ' raak' : '') : '' }, hq ? hoofd1(inWoord(hq.l)) : uitk ? worpKop(bz) : tot(bz.kwijt.A) + tot(bz.kwijt.V) ? 'Gesneuveld' : 'Niemand geraakt')), rol ? h('span', { key: 'tel', class: 'telvak' }, h('el', { el: teller, key: 'tl' }), h('small', null, sh ? 'IPC' : 'raak')) : null),
-        h('div', { class: 'pl', key: 'pl' }, sh ? null : bz.fase === 'weg' && tot(bz.kwijt.A) + tot(bz.kwijt.V) ? h('div', { key: 'kw', class: 'balans' }, ['A', 'V'].map(function (q) { var ld = q === 'A' ? b.att : b.def, d = bz.kwijt[q]; return tot(d) ? h('div', { key: q }, B.teken1(ld, 28), h('span', { class: 'wie' }, leger(d, ld, 44)), h('b', null, '−' + tot(d))) : null; })) : bz.hs && !sh ? bz.hs.map(function (q, i) { return handRij(q, i, bz, wl); }) : gl.map(function (g, i) { return groep(g, i, wl); })), h('div', { class: 'voet', key: 'v' }, knop('Sla over', function () { if (U.bezig) U.bezig.snel(); }, 'half'))]; z = U.bezig.z; draai = tegen && z === 'V'; }
+        h('div', { class: 'pl', key: 'pl' }, sh ? null : bz.fase === 'weg' && tot(bz.kwijt.A) + tot(bz.kwijt.V) ? h('div', { key: 'kw', class: 'balans' }, ['A', 'V'].map(function (q) { var ld = q === 'A' ? b.att : b.def, d = bz.kwijt[q]; return tot(d) ? h('div', { key: q }, B.teken1(ld, 28), h('span', { class: 'wie' }, leger(d, ld, 44)), h('b', null, '−' + tot(d))) : null; })) : bz.hs && !sh ? bz.hs.map(function (q, i) { return handRij(q, i, bz, wl); }) : gl.map(function (g, i) { return groep(g, i, wl); })), h('div', { class: 'voet', key: 'v' }, knop('Sla over', function () { if (U.bezig) U.bezig.snel(); }, 'half'))]; }
     else if (st === 'eind') P = b.mij ? eindMijn(b) : eindPaneel(b);
     else {
       if (invul(b)) { zin = null; kopt = { inAA: 'Luchtafweer schiet op je', inSub: 'Zijn onderzeeërs eerst', inBom: 'Slagschepen schieten', inA: ander(b) + ' valt aan', inV: ander(b) + ' schiet terug' }[st] || ander(b) + ' schiet'; voet.push(krijgKnop(b)); if (b.solo && (st === 'inA' || st === 'inBom')) onder = weg1('De aanval is voorbij'); }
@@ -4280,11 +4322,11 @@ if (typeof module !== 'undefined') module.exports = FL;
       if (U.spoor.length) voet.unshift(h('button', { key: 'terug', class: 'knop', 'aria-label': 'Laatste tik ongedaan maken', onclick: function () { B.klank('tik'); spoorTerug(); } }, B.ico('terug')));
       if (b.solo && !U.spoor.length && /^(in|verlies|besluit|bijstel)$/.test(save.acties[save.acties.length - 1].t)) voet.unshift(h('button', { key: 'terug2', class: 'knop', 'aria-label': 'Vorige stap', onclick: function () { naarMoment(save.acties.length - 1); } }, B.ico('terug')));
       P = [h('div', { class: 'pk', key: 'pk', onclick: function (e) { if (!e.target.closest('button')) FL.lade.wissel(); } }, B.teken1(land, 28), zin ? h('div', { class: 'tk' }, h('span', { class: 'zin' }, zin), h('h2', { key: 'h' + save.acties.length + (open2 ? '' : 'k') }, kopt)) : h('h2', null, kopt), h('button', { class: 'rond', 'aria-label': 'Uitleg van deze stap', 'aria-expanded': String(!!U.uitleg), onclick: function () { U.uitleg = !U.uitleg; teken(); } }, h('b', { style: 'width:28px;height:28px;border-radius:14px;border:1px solid var(--lijn);line-height:26px;display:block;color:' + (U.uitleg ? 'var(--goud)' : 'var(--dof)') }, '?'))),
-        st === 'bombardement' && !U.uitleg && !tegen ? h('p', { class: 'zeg', key: 'bomb' }, 'Ze schieten één keer vanaf zee en kunnen niet geraakt worden.') : U.uitleg ? h('div', { class: 'zeg', key: 'uit' }, UITLEG[st], tegen ? null : leesMeer(themaNu().slice(0, 1))) : tegen ? null : st === 'ver' && tot(b.wegV) ? h('p', { class: 'zeg', key: 'ver' }, 'Wat net geraakt is, schiet nog één keer mee.') : null,
+        st === 'bombardement' && !U.uitleg ? h('p', { class: 'zeg', key: 'bomb' }, 'Ze schieten één keer vanaf zee en kunnen niet geraakt worden.') : U.uitleg ? h('div', { class: 'zeg', key: 'uit' }, UITLEG[st], leesMeer(themaNu().slice(0, 1))) : st === 'ver' && tot(b.wegV) ? h('p', { class: 'zeg', key: 'ver' }, 'Wat net geraakt is, schiet nog één keer mee.') : null,
         h('div', { class: 'pl', key: 'pl' + st }, b.solo && b.noem && !kz ? noemVak(b) : null, invul(b) ? krijgVak(b) : kz ? verliesRijen(b, land, z) : worp ? (st === 'schade' ? schadeVak(b) : (U.zelf ? M.groepen(b) : handjes(M.groepen(b))).map(function (g, i) { return U.zelf ? worpVak(b, g, i, land) : groep(g, i, land, b, M.gooier(b)); })) : subStap(b) ? subKeus(b, z, land) : stand2(b), I.kansen && !b.solo && (st === 'besluit' || (st === 'aan' && b.ronde === 1)) ? kansNu(b) : null),
         voet.length ? h('div', { class: 'voet', key: 'v' }, voet) : null, onder ? h('div', { class: 'onder', key: 'o' }, onder) : null];
     }
-    return [h('div', { key: 'strijd', class: 'strijd' + (tegen ? ' tegen' : '') + (draai ? ' om' : '') }, skop(b.g ? gn(b.g) : b.mij ? 'Op zee' : 'Gevecht', st === 'eind' ? 'Uitslag' : b.type === 'land' || b.type === 'zee' ? 'Ronde ' + b.ronde : b.type === 'over' ? 'Overvliegen' : 'Fabriek'), veldVak(b), h('div', { class: 'paneel' + (draai ? ' draai' : '') + (kz && !U.bezig && zin ? ' offers' + (open2 ? '' : ' gekozen') + (vreemd(b) ? ' raakte' : '') : ''), key: 'paneel' + (tegen ? z : '') }, P), tegen && b.def ? h('div', { key: 'strook', class: 'strook' + (draai ? '' : ' draai') }, B.teken1(z === 'A' ? b.def : b.att, 22), nm(z === 'A' ? b.def : b.att), h('b', { style: 'color:var(--inkt)' }, tot(z === 'A' ? b.V : b.A) + ' over')) : null)];
+    return [h('div', { key: 'strijd', class: 'strijd' }, skop(b.g ? gn(b.g) : b.mij ? 'Op zee' : 'Gevecht', st === 'eind' ? 'Uitslag' : b.type === 'land' || b.type === 'zee' ? 'Ronde ' + b.ronde : b.type === 'over' ? 'Overvliegen' : 'Fabriek'), veldVak(b), h('div', { class: 'paneel' + (kz && !U.bezig && zin ? ' offers' + (open2 ? '' : ' gekozen') + (vreemd(b) ? ' raakte' : '') : ''), key: 'paneel' }, P))];
   }
   function subsLos(b) { return b.type === 'zee' && b.A.sub && tot(b.A) > b.A.sub; }
   function varen(w, n) {
@@ -4339,7 +4381,7 @@ if (typeof module !== 'undefined') module.exports = FL;
         if (v >= 0) U.door = setTimeout(function () { if (!S || S.gevecht !== b || U.open !== i || !U.raak || U.raak[v] !== null) return; U.open = v; U.net = Date.now(); teken(); naarOpen(); }, 230);
       }));
   }
-  function naarOpen() { requestAnimationFrame(function () { var o = wortel.querySelector('.worp.nu'), p = o && o.closest('.pl'); if (!p) return; var a = o.getBoundingClientRect(), c = p.getBoundingClientRect(); if (o.closest('.draai')) { var w = a; a = { top: -w.bottom, bottom: -w.top }; c = { top: -c.bottom, bottom: -c.top }; } var d = a.top < c.top ? a.top - c.top - 6 : a.bottom > c.bottom ? Math.min(a.bottom - c.bottom + 8, a.top - c.top - 6) : 0; if (d) p.scrollBy({ top: d, behavior: 'smooth' }); }); }
+  function naarOpen() { requestAnimationFrame(function () { var o = wortel.querySelector('.worp.nu'), p = o && o.closest('.pl'); if (!p) return; var a = o.getBoundingClientRect(), c = p.getBoundingClientRect(); if (FL.draai.om) { var w = a; a = { top: -w.bottom, bottom: -w.top }; c = { top: -c.bottom, bottom: -c.top }; } var d = a.top < c.top ? a.top - c.top - 6 : a.bottom > c.bottom ? Math.min(a.bottom - c.bottom + 8, a.top - c.top - 6) : 0; if (d) p.scrollBy({ top: d, behavior: 'smooth' }); }); }
   function zelfTekst(b) {
     if (b.stap === 'schade') { var o = M.stenen(b) - U.raak.length; return o ? { open: o, t: 'Nog ' + mv(o, 'steen', 'stenen'), nee: 'Tik eerst aan wat je gooide.' } : { t: tot(U.raak) + ' IPC schade' }; }
     var n = U.raak.filter(function (x) { return x === null; }).length, som = tot(U.raak);
@@ -4414,7 +4456,7 @@ if (typeof module !== 'undefined') module.exports = FL;
 
   /* ---- laden: menu, regels, logboek, reservekopie, instellingen ---- */
   function menu() { var snelspel = S.opt.snel; return la('Menu', h('div', { class: 'vlak lijst', style: 'padding:4px 16px' }, snelspel ? null : menuRij('log', 'Logboek en terugdraaien', function () { U.la = 'log'; }), menuRij('boek', 'Regels en spiekbrief', function () { U.la = 'regels'; U.rt = 'spiek'; }), snelspel ? null : menuRij('opstel', 'Startbord', function () { U.la = 'opstel'; }), snelspel || S.gevecht ? null : menuRij('munt', 'Geld verbeteren', function () { U.la = 'geld'; }), eig() && !S.gevecht && S.fase !== 'einde' ? menuRij('vlag', 'Het spel is afgelopen', function () { U.la = 'winst'; }) : null, S.gevecht && S.gevecht.mij && !/^(kies|eind)/.test(S.gevecht.stap) && !U.bezig ? menuRij('ok', 'Leger bijstellen', function () { U.la = 'bijstel'; U.bs = null; }) : null, snelspel ? null : menuRij('kopie', 'Back-up', function () { U.la = 'kopie'; }), menuRij('instel', 'Instellingen', function () { U.la = 'instel'; }), menuRij('stop', snelspel ? 'Stoppen' : 'Bewaren en stoppen', naarThuis))); }
-  function instel() { function z(k, v) { I[k] = v; B.schrijf('instel', I); } return la('Instellingen', [h('div', { key: 'a', class: 'vlak lijst', style: 'padding:4px 16px' }, wisselaar('Geluid', null, I.geluid, function (x) { z('geluid', x); B.geluidAan(x); B.klank('tik'); }), wisselaar('Kansen en voorstellen', 'Toont je winkans en zet alvast klaar welke units je het best kunt verliezen.', I.kansen, function (x) { z('kansen', x); if (S && S.gevecht) nieuweStap(); })), eig() ? null : h('div', { key: 'b' }, h('b', { style: 'display:block;margin-bottom:8px' }, 'Hoe zitten jullie?'), tabs([['naast', 'Naast elkaar'], ['tegen', 'Tegenover elkaar']], I.zit, function (v) { z('zit', v); }), vast(['De knoppen staan altijd onderaan.', 'De verdediger krijgt zijn knoppen ondersteboven, aan zijn kant van het toestel.'], tegenover() ? 1 : 0)), h('div', { key: 'm', class: 'vlak lijst', style: 'padding:4px 16px' }, menuRij('nieuw', 'Wat is nieuw', function () { U.la = 'nieuw'; U.nv = 'instel'; }), versieRij()), h('div', { key: 'm2', class: 'vlak lijst', style: 'padding:4px 16px' }, menuRij('deel', 'Delen en installeren', function () { U.la = 'delen'; }), S || !DL.hier() || !/\/app\.html$/.test(location.pathname) ? null : menuRij('vlag', 'Welkomstpagina bekijken', function () { location.href = './#welkom'; }), S ? null : menuRij('kopie', 'Back-up', function () { U.la = 'kopie'; }), V.ok && !U.bezig ? menuRij('film', 'Filmbeelden bekijken', function () { U.la = 'beelden'; U.bv = 'instel'; }) : null, menuRij('dob', 'Zijn de dobbelstenen eerlijk?', function () { U.la = 'eerlijk'; })), fan()]); }
+  function instel() { function z(k, v) { I[k] = v; B.schrijf('instel', I); } return la('Instellingen', [h('div', { key: 'a', class: 'vlak lijst', style: 'padding:4px 16px' }, wisselaar('Geluid', null, I.geluid, function (x) { z('geluid', x); B.geluidAan(x); B.klank('tik'); }), wisselaar('Kansen en voorstellen', 'Toont je winkans en zet alvast klaar welke units je het best kunt verliezen.', I.kansen, function (x) { z('kansen', x); if (S && S.gevecht) nieuweStap(); })), eig() ? null : h('div', { key: 'b' }, h('b', { style: 'display:block;margin-bottom:8px' }, 'Hoe zitten jullie?'), tabs([['naast', 'Naast elkaar'], ['tegen', 'Tegenover elkaar']], I.zit, function (v) { z('zit', v); }), vast(['De knoppen staan altijd onderaan.', 'Het hele scherm draait steeds naar de speler die aan zet is.'], tegenover() ? 1 : 0)), h('div', { key: 'm', class: 'vlak lijst', style: 'padding:4px 16px' }, menuRij('nieuw', 'Wat is nieuw', function () { U.la = 'nieuw'; U.nv = 'instel'; }), versieRij()), h('div', { key: 'm2', class: 'vlak lijst', style: 'padding:4px 16px' }, menuRij('deel', 'Delen en installeren', function () { U.la = 'delen'; }), S || !DL.hier() || !/\/app\.html$/.test(location.pathname) ? null : menuRij('vlag', 'Welkomstpagina bekijken', function () { location.href = './#welkom'; }), S ? null : menuRij('kopie', 'Back-up', function () { U.la = 'kopie'; }), V.ok && !U.bezig ? menuRij('film', 'Filmbeelden bekijken', function () { U.la = 'beelden'; U.bv = 'instel'; }) : null, menuRij('dob', 'Zijn de dobbelstenen eerlijk?', function () { U.la = 'eerlijk'; })), fan()]); }
   /* ---- filmbeelden los bekijken: een land erbij = een regel erbij ---- */
   var FILMS = [
     { n: 'Beginscherm', u: 'Schemering aan de kust', g: 'kust', f: function () { V.film(); } }
@@ -4577,12 +4619,12 @@ if (typeof module !== 'undefined') module.exports = FL;
   var breed = window.matchMedia ? matchMedia('(min-width:900px) and (min-height:560px),(max-height:500px) and (min-width:640px)') : { matches: false };
   FL.lade.stil = function () { meer(); };
   function lade() { // het paneel springt omhoog als er meer te kiezen is dan er past
-    var el = wortel.querySelector('.strijd'), b = S && S.gevecht, kan = el && !tegenover() && !breed.matches && (b || U.zet); if (!kan) return FL.lade.kijk(el, false);
+    var el = wortel.querySelector('.strijd'), b = S && S.gevecht, kan = el && !breed.matches && (b || U.zet); if (!kan) return FL.lade.kijk(el, false);
     if (!b) return FL.lade.kijk(el, true, 'zet' + U.zet.type + (U.zet.landing ? 'l' : ''), false); var sl = save.acties.length + b.stap + (U.zelf ? 'z' : '') + (U.bezig ? 'b' : ''); FL.lade.kijk(el, true, sl, !U.bezig && b.stap !== 'eind', U.zelf && b.nu ? 850 : 260);
   }
   function toonKust() { // schuif de slagschepen in beeld, alleen als ze onder de rand vallen
     var k = wortel.querySelector('.kustrij'), p = k && k.closest('.pl,.lijf'); if (!p) return;
-    var d = k.getBoundingClientRect().bottom - p.getBoundingClientRect().bottom + 12;
+    var kr = k.getBoundingClientRect(), pr = p.getBoundingClientRect(), d = (FL.draai.om ? pr.top - kr.top : kr.bottom - pr.bottom) + 12;
     if (d > 0) p.scrollBy({ top: d, behavior: 'smooth' });
   }
   function meer() { // pijltje boven de knop zolang er onder de rand nog iets staat
@@ -4591,8 +4633,18 @@ if (typeof module !== 'undefined') module.exports = FL;
   document.addEventListener('scroll', meer, { capture: true, passive: true }); window.addEventListener('resize', meer);
 
   /* ---- alles samen ---- */
+  // zitten jullie tegenover elkaar, dan staat het scherm naar wie er kiest of gooit. Wat er sneuvelt en de nieuwe ronde zien jullie samen: daarvoor draait het niet
+  function naarOverkant() { var b = S && U.s !== 'thuis' && S.gevecht; if (!b || b.mij || b.solo || !tegenover()) return false; if (b.stap === 'eind' && !U.bezig) return false; if (U.bezig && U.bezig.fase === 'weg') return FL.draai.om; return (U.bezig ? U.bezig.z : actief(b)) === 'V'; }
   function teken() {
-    if (U.s === 'missie') return; // een campagne heeft het scherm
+    if (U.s === 'missie') return FL.draai.direct(wortel, false); // een campagne heeft het scherm
+    if (FL.draai.bezig() && S && S.gevecht && U.s !== 'thuis') return herteken(); var om = naarOverkant(); if (om === FL.draai.om) return tekenNu();
+    var b = S && S.gevecht; if (!b || !eerder || document.hidden || !document.body.animate) { FL.draai.direct(wortel, om); return tekenNu(); }
+    var l = om ? b.def : b.att; B.klank('zwaai'); FL.draai.naar(wortel, om, B.maak(h('div', { class: 'dmk' }, B.teken1(l, 92), h('b', null, nm(l)))), { su: '#9a4a1c', de: '#5f6872', uk: '#3d5f95', jp: '#a33a2c', us: '#4a6128' }[l] || '#4d555f', tekenNu, function () { if (U.s !== 'missie' && naarOverkant() !== FL.draai.om) teken(); });
+  }
+  var eerder = false;
+  function herteken() { if (!FL.draai.wacht()) tekenNu(); }
+  function tekenNu() {
+    eerder = !!S; if (U.s === 'missie') return;
     var l; if (U.s === 'thuis') l = thuis(); else if (U.s === 'campagnes') l = campagnes(); else if (U.s === 'nieuw') l = nieuwSpel(); else if (S.gevecht) l = strijd(); else if (U.zet) l = zetScherm(); else if (/^snel/.test(S.fase)) l = []; else l = U.plan ? kopen() : { wacht: mijn, kopen: kopen, vechten: vechten, afsluiten: afsluiten, einde: einde }[S.fase]();
     if (U.poster === 'beurt' && S) l = [beurtPoster()].concat(l.map(function (x) { return x; })); if (U.dob) l.push(dobbels());
     var la1 = U.la && { menu: menu, instel: instel, regels: regelsLa, log: logboek, zeker: zeker, spellen: alleSpellen, kopie: kopieLa, geld: geldLa, wapens: wapensLa, vlucht: vluchtLa, opstel: opstelLa, gebied: gebiedLa, innemen: innemen, schade: schadeLa, winst: winLa, bijstel: bijstelLa, kaartje: kaartjeLa, zelfwapen: zelfWapen, kaartgoed: kaartGoed, delen: delenLa, installeer: installeerLa, eerlijk: eerlijkLa, beelden: beeldenLa, nieuw: nieuwLa, versie: versieLa }[U.la]; if (la1) l = l.concat(la1()); if (U.hap) l.push(h('div', { key: 'hap', class: 'hap', role: 'status' }, U.hap));

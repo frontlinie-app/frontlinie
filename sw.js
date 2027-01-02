@@ -1,6 +1,6 @@
 // Bewaart de app op het toestel, zodat hij meteen opent en ook zonder internet werkt. Raakt alleen zijn eigen bewaarplek aan.
 // Een nieuwe versie wordt op de achtergrond klaargezet; de app vraagt dan of je wilt bijwerken.
-const VERSIE='e836b6b1c5',PLEK='frontlinie-dc8e64fabb',PAGINA={"./":"5d4902cac3fd68ef35d27a06f935ac5382fc3624ac198c364a63c8ff8484c122","app.html":"2382150e5ae2b180d7031686a65515a80f9a425a3be029e13cb358793a776190"},REST=["manifest.json","icoon-192.png"];
+const VERSIE='76cd0871ff',PLEK='frontlinie-43499dff4f',PAGINA={"./":"43e17cf76d48c59fcfabbc97f01c11393e82d07ddab28a16ccfd490dfb9c6eda","app.html":"e205aec40e48d85347decedb08561b4146eff228ad28db5627e9ef390a996014"},REST=["manifest.json","icoon-192.png"];
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 // vers van het net, en alleen goed als de controlesom klopt: anders blijft de oude versie staan en probeert de browser het later opnieuw
 const haal=async(k,p)=>{const a=await fetch(p,{cache:'reload'});if(!a.ok)throw Error(p);const b=await a.clone().arrayBuffer();if(hex(await crypto.subtle.digest('SHA-256',b))!==PAGINA[p])throw Error('nog niet compleet: '+p);await k.put(p,a)};

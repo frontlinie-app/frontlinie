@@ -639,7 +639,7 @@ var FL = typeof FL === 'undefined' ? {} : FL;
       doek.addEventListener('webglcontextlost', function (e) { e.preventDefault(); V.ok = false; cancelAnimationFrame(loopt); loopt = 0; });
       doek.addEventListener('webglcontextrestored', function () { V.doek = null; V.start(doek); wek(); });
       var px = 0; doek.addEventListener('pointerdown', function (e) { if (!modus || !modus.draai) return; sleep = 1; px = e.clientX; try { doek.setPointerCapture(e.pointerId); } catch (x) { /* mag ontbreken */ } });
-      doek.addEventListener('pointermove', function (e) { if (!sleep) return; demp = (e.clientX - px) * 0.012; draai += demp; px = e.clientX; wek(); });
+      doek.addEventListener('pointermove', function (e) { if (!sleep) return; demp = (e.clientX - px) * 0.012 * FL.draai.kant(); draai += demp; px = e.clientX; wek(); });
       ['pointerup', 'pointercancel'].forEach(function (t) { doek.addEventListener(t, function () { sleep = 0; }); });
     }
     return V.ok;
