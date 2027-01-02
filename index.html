@@ -2,12 +2,12 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rkSiOYscqT7VVBZA0k6QpN5FY6vZSQBxo+lWC8Uk834=' 'sha256-FqvdnDzt1HTjmHTxsFjjUz/kcFwrR7WWSfLYvluTqgA='; style-src 'sha256-bjUBtZl05giCtWkZAnuq0UBFPEr1rLejJHl0X4OeJcU='; font-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-mcqdJp/dHF8rKq79Enw7eeb3Dn2iDLyITmKlll2quug=' 'sha256-uxBHEs3OyJybhcsOH3L3ppsfzGI5rTAPpeBGkpn5F3U='; style-src 'sha256-bjUBtZl05giCtWkZAnuq0UBFPEr1rLejJHl0X4OeJcU='; font-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script>/* Staat als eerste in de pagina: wie de app al gebruikt, gaat meteen door. De welkomstpagina blijft te zien via #welkom. */
 (function () {
   var l = location, door = false; if (/^#welkom/.test(l.hash) || /app\.html$/.test(l.pathname)) return; // nooit in een kringetje
   try { door = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches || matchMedia('(display-mode:fullscreen)').matches; } catch (e) { /* oude browser */ }
-  try { for (var i = 0; i < localStorage.length && !door; i++) { var k = localStorage.key(i) || ''; if (k.slice(0, 5) === 'fl:s:' || k === 'fl:los') door = true; } } catch (e) { /* geen opslag */ }
+  try { for (var i = 0; i < localStorage.length && !door; i++) { var k = localStorage.key(i) || ''; if (k.slice(0, 5) === 'fl:s:' || k === 'fl:los' || k === 'fl:n:spel') door = true; } } catch (e) { /* geen opslag */ }
   try { if (sessionStorage.getItem('fl:bij')) door = true; } catch (e) { /* de app werkt zichzelf net bij */ }
   if (door) { document.documentElement.style.visibility = 'hidden'; l.replace('app.html'); }
 })();
@@ -165,7 +165,7 @@ h3{font-size:25px;line-height:1.15}
 <section class="kunnen" id="kunnen" aria-labelledby="h-kan">
   <h2 id="h-kan">Het bord blijft op tafel.<br>Het gedoe niet.</h2>
   <ul class="rij" id="rij" tabindex="0" aria-label="Vijf pluspunten">
-    <li class="plus"><img src="welkom/plus-strijd-c505189b82.webp" width="780" height="820" alt="Een gevecht in de app, met de stukken op het slagveld"><div><h3>Elk gevecht zonder discussie</h3><p>De app weet wie eerst schiet, wat raak is en wie terugschiet.</p></div></li>
+    <li class="plus"><img src="welkom/plus-strijd-c505189b82.webp" width="780" height="820" alt="Een gevecht in de app, met de units op het slagveld"><div><h3>Elk gevecht zonder discussie</h3><p>De app weet wie eerst schiet, wat raak is en wie terugschiet.</p></div></li>
     <li class="plus"><img src="welkom/plus-koop-d98ca3aae7.webp" width="780" height="820" alt="Kopen in de app, met je kas bovenaan"><div><h3>Je geld klopt altijd</h3><p>Koop je leger en zie meteen wat je overhoudt.</p></div></li>
     <li class="plus"><img src="welkom/plus-kaart-f76385225e.webp" width="780" height="820" alt="De kaart van Europa in de app"><div><h3>De wereld op één kaart</h3><p>Zie wie welk gebied heeft en wat het waard is.</p></div></li>
     <li class="plus"><img src="welkom/plus-regels-c944c2fa8b.webp" width="780" height="820" alt="De regels bij de stap waar je bent"><div><h3>De regel die je nu zoekt</h3><p>De uitleg hoort bij je stap, met de bladzijde uit het boekje.</p></div></li>
@@ -230,7 +230,7 @@ h3{font-size:25px;line-height:1.15}
     <dl>
       <div><dt>Niet commercieel</dt><dd>Gemaakt door een fan, voor aan tafel. Geen reclame, geen aankopen, geen abonnement.</dd></div>
       <div><dt>Niemand kijkt mee</dt><dd>Je spellen blijven op je eigen toestel. De app volgt je niet en stuurt niets door.</dd></div>
-      <div><dt>Op eigen risico</dt><dd>Je gebruikt Frontlinie zonder garantie. Verschillen de app en jullie boekje, dan wint het boekje. Maak van een lang spel af en toe een reservekopie.</dd></div>
+      <div><dt>Op eigen risico</dt><dd>Je gebruikt Frontlinie zonder garantie. Verschillen de app en jullie boekje, dan wint het boekje. Maak van een lang spel af en toe een back-up.</dd></div>
       <div><dt>Onofficieel</dt><dd>Frontlinie is niet verbonden aan de makers of uitgevers van Axis &amp; Allies. Die naam is van de eigenaar van het merk.</dd></div>
       <div><dt>Je hebt het bordspel nodig</dt><dd>Frontlinie volgt de uitgave uit 1984 en vervangt het spel niet.</dd></div>
     </dl>
@@ -352,6 +352,7 @@ opstel: { v: 'M2.300 10.300L8 8.200v11.700l-5.700 2.100zM16 10.300l5.700-2.100v1
   /* gravure: dezelfde platte vorm, maar in het metaal geslagen. Boven valt de schaduw erin, onderaan vangt de rand licht. */
   var ZW = 'M12-2.800l1.300 2.500v15h-2.600v-15zM8.300 15.400h7.400v1.600H8.300zM11.200 17h1.600v4h-1.600zM12 20.800a1.600 1.600 0 1 0 .01 0z', GRAV = {
     kompas: [['M12 .8a11.200 11.200 0 1 0 .01 0zM12 2.700a9.300 9.300 0 1 1-.01 0z'], ['M12 3.800l1.900 6.300 6.300 1.900-6.300 1.900-1.900 6.300-1.900-6.300L3.800 12l6.300-1.900z'], ['M16.600 7.400l-1.400 3-1.600-1.600zM16.600 16.600l-3-1.400 1.600-1.600zM7.400 16.600l1.400-3 1.600 1.600zM7.400 7.400l3 1.400-1.600 1.600z']],
+    medaille: [['M5.500 .600h4.800v8.200L5.500 6.800zM13.700 .600h4.800v6.200l-4.800 2z'], ['M12 8.200l2.300 4.700 5.200.7-3.800 3.600.9 5.200L12 19.900l-4.600 2.500.9-5.200-3.800-3.600 5.200-.7z']],
     zwaarden: [[ZW, 'rotate(45 12 12)'], [ZW, 'rotate(-45 12 12)']],
     verder: [['M6 4.500h3.600l5.900 7.500-5.900 7.500H6l5.900-7.500zM13 4.500h3.600l5.900 7.500-5.900 7.500H13l5.900-7.500z']]
   };
@@ -610,7 +611,7 @@ if (typeof module !== 'undefined') module.exports = FL;
 (function () {
   'use strict';
   var B = FL.basis, h = B.h, D = FL.delen, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
-  var APP = 'app.html', FILM = 'welkom/film-d9a86707f9.js', rustig = false, geluid = false, V = null, nu = null, vak = null; try { rustig = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* oude browser */ }
+  var APP = 'app.html', FILM = 'welkom/film-f7bcf565b2.js', rustig = false, geluid = false, V = null, nu = null, vak = null; try { rustig = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* oude browser */ }
   B.geluidAan(false);
 
   /* ---- de film achter de pagina: één beeld tegelijk, met een korte zwarte snede ertussen ---- */

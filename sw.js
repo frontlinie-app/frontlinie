@@ -1,6 +1,6 @@
 // Bewaart de app op het toestel, zodat hij meteen opent en ook zonder internet werkt. Raakt alleen zijn eigen bewaarplek aan.
 // Een nieuwe versie wordt op de achtergrond klaargezet; de app vraagt dan of je wilt bijwerken.
-const VERSIE='c170782fe9',PLEK='frontlinie-e321efee01',PAGINA={"./":"297c2ef90edd74c367ffb93f0efd2a0a5b0eb5fe8c6fda5832652b5377403e8a","app.html":"0a7c6f677812d29418ad3724a0d7ad8aba19eaa55ea9ce825e474f46b1e68e48"},REST=["manifest.json","icoon-192.png"];
+const VERSIE='e836b6b1c5',PLEK='frontlinie-dc8e64fabb',PAGINA={"./":"5d4902cac3fd68ef35d27a06f935ac5382fc3624ac198c364a63c8ff8484c122","app.html":"2382150e5ae2b180d7031686a65515a80f9a425a3be029e13cb358793a776190"},REST=["manifest.json","icoon-192.png"];
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 // vers van het net, en alleen goed als de controlesom klopt: anders blijft de oude versie staan en probeert de browser het later opnieuw
 const haal=async(k,p)=>{const a=await fetch(p,{cache:'reload'});if(!a.ok)throw Error(p);const b=await a.clone().arrayBuffer();if(hex(await crypto.subtle.digest('SHA-256',b))!==PAGINA[p])throw Error('nog niet compleet: '+p);await k.put(p,a)};
