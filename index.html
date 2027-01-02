@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rkSiOYscqT7VVBZA0k6QpN5FY6vZSQBxo+lWC8Uk834=' 'sha256-lHA8sgQld0PjS7RoP4LAZoCVCCg/PH9Jc8CnEbGt8C4='; style-src 'sha256-bjUBtZl05giCtWkZAnuq0UBFPEr1rLejJHl0X4OeJcU='; font-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rkSiOYscqT7VVBZA0k6QpN5FY6vZSQBxo+lWC8Uk834=' 'sha256-FqvdnDzt1HTjmHTxsFjjUz/kcFwrR7WWSfLYvluTqgA='; style-src 'sha256-bjUBtZl05giCtWkZAnuq0UBFPEr1rLejJHl0X4OeJcU='; font-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script>/* Staat als eerste in de pagina: wie de app al gebruikt, gaat meteen door. De welkomstpagina blijft te zien via #welkom. */
 (function () {
   var l = location, door = false; if (/^#welkom/.test(l.hash) || /app\.html$/.test(l.pathname)) return; // nooit in een kringetje
@@ -267,11 +267,22 @@ var FL = typeof FL === 'undefined' ? {} : FL;
   // vasthouden telt door, een tik telt één keer
   var houdt = null; function los() { if (houdt) { clearTimeout(houdt.t); houdt = null; } }
   B.los = los;
-  B.houd = function (f) { return { onclick: function (e) { if (this._lang && e.detail !== 0) { this._lang = false; return; } f(); }, onpointerdown: function () { var el = this; el._lang = false; los(); var w = 420, ik = houdt = {}; ik.t = setTimeout(function nog() { if (houdt !== ik) return; el._lang = true; if (f() === false) return los(); ik.t = setTimeout(nog, w = Math.max(70, w * 0.55)); }, 430); }, onpointerup: los, onpointerleave: los, onpointercancel: los, oncontextmenu: function (e) { e.preventDefault(); } }; };
+  // Vasthouden telt door. Slepen is geen tik: vanaf 6 punten stopt het tellen, vanaf 14 telt loslaten niet meer, en stappen die tijdens het slepen al geteld waren gaan terug met `keer`.
+  // Alles wordt per knop bijgehouden, zodat snel tikken met twee duimen blijft werken.
+  function sleept(el, e, max) { return !!el._van && Math.hypot(e.clientX - el._van[0], e.clientY - el._van[1]) > max; }
+  function nuvan(el, n) { var k = el._op && el._op.click; return k && k[n]; } // na elke tik is de knop opnieuw getekend, neem dus steeds de nieuwste
+  function geveegd(el) { if (houdt && houdt.el === el) los(); var n = el._stap || 0; el._stap = 0; el._veeg = true; if (n < 4) while (n-- > 0) { var k = nuvan(el, 'keer'); if (k) k(); } }
+  B.houd = function (f, keer) {
+    function klik(e) { if ((this._lang || this._veeg) && e.detail !== 0) { this._lang = this._veeg = false; return; } f(); }
+    klik.f = f; klik.keer = keer;
+    return { onclick: klik, onpointerdown: function (e) { var el = this; el._lang = el._veeg = false; el._stap = 0; el._van = [e.clientX, e.clientY]; los(); var w = 420, ik = houdt = { el: el }; ik.t = setTimeout(function nog() { if (houdt !== ik) return; el._lang = true; if ((nuvan(el, 'f') || f)() === false) return los(); el._stap++; ik.t = setTimeout(nog, w = Math.max(70, w * 0.55)); }, 430); },
+      onpointermove: function (e) { if (!this._van || this._veeg) return; if (houdt && houdt.el === this && sleept(this, e, 6)) los(); if (sleept(this, e, 14)) geveegd(this); },
+      onpointerup: function () { this._van = null; los(); }, onpointerleave: los, onpointercancel: function () { if (this._van && !this._veeg) geveegd(this); this._van = null; }, oncontextmenu: function (e) { e.preventDefault(); } };
+  };
   B.lang = function (ms, f, om) { // vasthouden; met om loopt de hele kaart vol in plaats van alleen de knop
     var t = null; function wie(el) { return om ? el.closest(om) : el; }
     function weg() { if (!t) return; clearTimeout(t); t = null; var q = wie(this); q.classList.remove('vast'); if (om) FL.veer.zet(q, null, { x: 90 }, 420, 13); }
-    return { onpointerdown: function (e) { if (e.button) return; var el = this, q = wie(el); el._klaar = false; q.classList.add('vast'); t = setTimeout(function () { t = null; el._klaar = true; if (!om) q.classList.remove('vast'); f(q); }, ms); }, onpointerup: weg, onpointerleave: weg, onpointercancel: weg, onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) f(wie(this)); } }, oncontextmenu: function (e) { e.preventDefault(); } };
+    return { onpointermove: function (e) { if (t && sleept(this, e, 14)) weg.call(this); }, onpointerdown: function (e) { if (e.button) return; var el = this, q = wie(el); el._klaar = false; el._van = [e.clientX, e.clientY]; q.classList.add('vast'); t = setTimeout(function () { t = null; el._klaar = true; if (!om) q.classList.remove('vast'); f(q); }, ms); }, onpointerup: weg, onpointerleave: weg, onpointercancel: weg, onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) f(wie(this)); } }, oncontextmenu: function (e) { e.preventDefault(); } };
   };
 
   /* ---- plaatjes van de speelstukken, één voor één gemaakt zodat het scherm niet hapert ---- */
