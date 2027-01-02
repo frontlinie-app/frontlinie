@@ -643,7 +643,7 @@ var FL = typeof FL === 'undefined' ? {} : FL;
   V.rustig = function (x) { rustig = x; };
   function wek(ms) { wakker = Math.max(wakker, performance.now() + (ms || 7000)); if (!loopt && V.ok) { vorige = performance.now(); loopt = requestAnimationFrame(stap); } }
   V.wek = wek;
-  V.stop = function () { if (loopt) cancelAnimationFrame(loopt); loopt = 0; taken.forEach(function (t) { t.klaar(); }); taken = []; };
+  V.stop = function () { if (loopt) cancelAnimationFrame(loopt); loopt = 0; taken.forEach(function (t) { t.klaar(); }); taken = []; if (gegooid) V.leg(), landen(); };
   function na(s, f, klaar) { taken.push({ t: tijd + s, f: f, klaar: klaar || function () { } }); }
   function kleur(land, k) { if (k === 'egel') return [0.2, 0.17, 0.16]; if (k === 'duin') return [0.37, 0.25, 0.17]; return S3.PLASTIC[k === 'aaa' || k === 'fab' ? 'wit' : land] || S3.PLASTIC.wit; }
 
@@ -675,7 +675,7 @@ var FL = typeof FL === 'undefined' ? {} : FL;
         if (!q) { q = { k: p.k, zijde: z, land: o['land' + z], x: p.x * s * 1.0 + s * (nieuw ? 7 + i * 0.25 : 0), z: p.z, y: LUCHT[p.k] ? p.y + 1 : 0, s: nieuw ? 1 : 0, lig: 0, terug: 0, fase: R() * 6, ya: s < 0 ? 0 : Math.PI }; stukken.push(q); }
         q.bezet = true; q.land = o['land' + z]; q.tx = p.x * s; q.tz = p.z; q.ty = p.y || 0; q.stapel = p.stapel; q.wacht = nieuw ? i * 0.05 : 0;
       });
-      oud.forEach(function (q) { if (!q.bezet) { q.weg = true; if (!q.lig) q.lig = 0.01; } q.bezet = false; }); stukken.forEach(function (q) { q.bezet = false; });
+      var ver1 = 0; oud.forEach(function (q) { if (!q.bezet) { q.weg = true; if (!nieuw && !rustig && o.knal) na(ver1++ * 0.11, function () { knal(q.x, q.y + 0.4, q.z, 1); rook(q, 8); schud = Math.max(schud, 0.8); }); if (!q.lig) q.lig = 0.01; } q.bezet = false; }); stukken.forEach(function (q) { q.bezet = false; });
     });
     modus.tel = { A: samen(o.A), V: samen(o.V) }; V.val('A', o.valA || {}); V.val('V', o.valV || {});
     var vloot = Math.min(o.K || 0, 4), lig = stukken.filter(function (q) { return q.kust && !q.weg; }); modus.kust = !!o.landing; if (o.K) modus.tel.K = { sla: o.K };
@@ -701,22 +701,33 @@ var FL = typeof FL === 'undefined' ? {} : FL;
   }
   var LOOP = { inf: [0.95, 0.9], tank: [1.1, 0.68], jag: [0.5, 0.25], bom: [0.2, 0.0], sub: [0.95, 0.4], tra: [1.3, 0.5], dek: [0.4, 0.5], sla: [1.15, 0.52], aaa: [0.65, 1.25] };
   V.vuur = function (z, l, raak, zwaar) { // iedereen die gooit, schiet; treffers slaan in aan de overkant
-    if (!V.ok || rustig) return; var s = z === 'A' ? 1 : -1, ik = stukken.filter(function (q) { return (q.zijde === z || (q.kust && z === 'A' && l && l.sla)) && !q.weg && (!l || l[q.k] || (q.k === 'jag' && l.jst)); }), zij = stukken.filter(function (q) { return q.zijde === (z === 'A' ? 'V' : 'A') && !q.weg; });
+    if (!V.ok || rustig) return; var s = z === 'A' ? 1 : -1, ik = stukken.filter(function (q) { return (q.zijde === z || (q.kust && z === 'A' && l && l.sla)) && !q.weg && (!l || l[q.k] || (q.k === 'jag' && l.jst)); }), zij = stukken.filter(function (q) { return q.zijde === (z === 'A' ? 'V' : 'A') && !q.weg; }), staat = zij.filter(function (q) { return !q.om; }); if (staat.length) zij = staat;
     ik.forEach(function (q, i) { na(0.03 + i * 0.07 * R() + R() * 0.25, function () { var p = LOOP[q.k] || [0.8, 0.6], m = MAAT[q.k]; q.terug = 1; knal(q.x + s * p[0] * m, q.y + p[1] * m, q.z, q.k === 'sla' || q.k === 'bom' ? 1.3 : q.k === 'inf' ? 0.45 : 0.85); if (q.k === 'sla') schud = Math.max(schud, 1); }); });
-    for (var i = 0; i < Math.min(raak || 0, 7); i++) (function (j) { var q = zij[Math.floor(R() * zij.length)]; if (!q) return; na(0.38 + j * 0.09, function () { schud = Math.max(schud, zwaar === 3 ? 1.9 : zwaar === 2 ? 1.1 : 0.6); knal(q.x + (R() - 0.5), q.y + 0.4, q.z + (R() - 0.5) * 0.7, zwaar === 3 ? 2 : zwaar === 2 ? 1.3 : 0.9); if (zwaar === 3) rook(q, 9); if (soort === 'zee') rook(q, 6); q.terug = -0.7; }); })(i);
+    for (var i = 0; i < Math.min(raak || 0, 7); i++) (function (j) { var q = zij[Math.floor(R() * zij.length)]; if (!q) return; na(0.38 + j * (raak > 3 ? 0.14 : 0.24), function () { schud = Math.max(schud, zwaar === 3 ? 1.9 : zwaar === 2 ? 1.1 : 0.6); knal(q.x + (R() - 0.5), q.y + 0.4, q.z + (R() - 0.5) * 0.7, zwaar === 3 ? 2 : zwaar === 2 ? 1.3 : 0.9); if (zwaar === 3) rook(q, 9); if (soort === 'zee') rook(q, 6); q.terug = -0.7; }); })(i);
     wek();
   };
   /* ---- dobbelstenen ---- */
   var BOVEN = { 1: [0, 0], 2: [0, -Math.PI / 2], 3: [Math.PI / 2, 0], 4: [-Math.PI / 2, 0], 5: [0, Math.PI / 2], 6: [Math.PI, 0] };
-  V.gooi = function (w, kant) { // w: [[waarde, raak, groep], …]; belofte is klaar als ze stil liggen
+  V.gooi = function (w, kant, o) { // w: [[waarde, raak, groep], …]; o.klap(i) bij elke steen die stil ligt, o.laatst = steen die het langst rolt, o.traag = spannend, o.vlot = er komt nog een handje, o.kalm = rustig het bord op. Belofte is klaar als alles ligt
+    o = o || {};
     if (!V.ok || !w.length) return Promise.resolve(); var d = V.doek, a = (d.clientWidth || 360) / (d.clientHeight || 210), n = w.length, gr = {}; w.forEach(function (x) { gr[x[2]] = 1; });
     var ng = Object.keys(gr).length, kol = Math.max(3, Math.ceil(Math.sqrt(n * a * 1.15)) + (ng > 1 ? 1 : 0)), plekken = [], x = 0, y = 0, vg = w[0][2];
     w.forEach(function (q) { if (q[2] !== vg) { vg = q[2]; x += 0.45; } if (x + 0.9 > kol) { x = 0; y++; } plekken.push([x, y]); x += 1; });
     var mx = Math.max.apply(0, plekken.map(function (p) { return p[0]; })), my = y, s = Math.min(1.15, 2 * 2.55 * a / (mx + 1.7), 2 * 2.2 / (my + 1.5)), rijb = {}; plekken.forEach(function (p) { rijb[p[1]] = Math.max(rijb[p[1]] || 0, p[0]); });
-    stenen = w.map(function (q, i) { var p = plekken[i], b = BOVEN[q[0]]; return { v: q[0], raak: q[1], x: (p[0] - rijb[p[1]] / 2) * s, z: (p[1] - my / 2) * s, s: s * 1.16, b: b, ya: (R() - 0.5) * 0.5, sx: (kant === 'V' ? 1 : -1) * (5 + R() * 3) * a * 0.6, sz: 2 + R() * 3, r1: (4 + R() * 5) * (R() < 0.5 ? 1 : -1), r2: 5 + R() * 5, t: -i * Math.min(0.03, 0.4 / n) - 0.02, d: 0.72 + R() * 0.18, g: 0 }; });
-    wek(4000); return new Promise(function (k) { if (rustig) { stenen.forEach(function (q) { q.t = 9; }); na(0.05, k, k); } else na(1.12, k, k); });
+    stenen = w.map(function (q, i) { var p = plekken[i], b = BOVEN[q[0]]; return { v: q[0], raak: q[1], x: (p[0] - rijb[p[1]] / 2) * s, z: (p[1] - my / 2) * s, s: s * 1.16, b: b, hup: o.kalm ? 1.7 : 2.6, ya: (R() - 0.5) * 0.5, sx: (kant === 'V' ? 1 : -1) * (5 + R() * 3) * a * 0.6, sz: 2 + R() * 3, r1: (4 + R() * 5) * (R() < 0.5 ? 1 : -1), r2: 5 + R() * 5, i: i, t: 0, d: 0.85, g: 0 }; });
+    var rij = stenen.slice(), lt = o.laatst === undefined ? null : stenen[o.laatst]; if (lt) { rij.splice(rij.indexOf(lt), 1); rij.push(lt); } // ze komen na elkaar stil te liggen, de laatste laat op zich wachten
+    var km = o.kalm ? 1.45 : 1, duur = 0, per = (o.kalm ? 1.15 : 1) * Math.max(0.06, Math.min(o.vlot ? 0.24 : 0.3, (o.vlot ? 1.3 : 1.7) / n)); rij.forEach(function (q, k) { var land = 0.9 * km + k * per; if (o.kalm) { q.d *= km; q.r1 *= 0.8; q.r2 *= 0.8; } if (q === lt) { q.d = (o.traag ? 1.75 : o.vlot ? 1 : 1.25) * (o.kalm ? 1.3 : 1); land += o.traag ? 0.95 : o.vlot ? 0.15 : 0.4; q.r1 *= q.d; q.r2 *= q.d; } q.t = q.d - land; q.ligt = false; duur = Math.max(duur, land); });
+    klap = o.klap || null; if (o.duur) o.duur(duur); if (gegooid) gegooid(); wek(6000); return new Promise(function (k) { gegooid = k; if (rustig) { V.leg(); na(0.05, k, k); } });
+  };
+  var klap = null, gegooid = null;
+  V.leg = function () { stenen.forEach(function (q) { if (!q.ligt) q.t = Math.max(q.t, q.d); }); if (rustig) landen(); wek(); }; // alles meteen stil
+  function landen() { // wie ligt er stil? Meld het, en sluit af bij de laatste
+    var open = 0; stenen.forEach(function (q) { if (q.ligt) return; if (q.t < q.d) { open++; return; } q.ligt = true; if (klap) klap(q.i); }); if (!open && gegooid) { var f = gegooid; gegooid = null; f(); }
   };
   V.opruimen = function () { stenen.forEach(function (q) { q.weg = tijd; }); wek(); };
+  V.wijs = function (z, k) { // deze soort is aan de beurt: ze veren even op
+    if (!V.ok || rustig) return; if (k === 'jst') k = 'jag'; stukken.filter(function (q) { return q.k === k && !q.weg && (q.zijde === z || q.kust && z === 'A'); }).forEach(function (q, i) { na(0.05 + i * 0.045, function () { q.y += SCHIP[q.k] ? 0.25 : 0.55; }); }); wek();
+  };
   /* ---- een of meer stukken laten zien op een draaischijf ---- */
   V.toon = function (l, o) { if (!V.ok) return; o = o || {}; soort = 'niets'; modus = { id: 'toon' + JSON.stringify(l), draai: o.draai !== false, tempo: o.tempo === undefined ? 0.5 : o.tempo, wieg: o.wieg || 0, t: 0 }; stenen = []; deeltjes = []; taken = []; draai = o.ya === undefined ? 0.7 : o.ya; stukken = l.map(function (q, i) { return { k: q.k, land: q.land, x: q.x || 0, z: q.z || 0, y: q.y || 0, tx: q.x || 0, tz: q.z || 0, ty: q.y || 0, s: rustig ? 1 : 0, wacht: i * 0.08, lig: 0, terug: 0, fase: i, ya: q.ya || 0, maat: q.maat }; }); doel = { r: o.r || 9, ya: 0, pi: o.pi || 0.36, x: 0, y: o.y === undefined ? 0.5 : o.y, z: 0 }; Object.assign(cam, doel); wek(o.ms || 20000); };
   /* ---- het beginscherm: geregisseerd, één moment tegelijk met rust ertussen ---- */
@@ -885,14 +896,14 @@ modus.val = Math.min(8, (modus.val || 0) + dt * 46); while (modus.val > 1) { mod
     if (film && modus.weer && modus.weer.val === 'regen') { if (!pregen) pregen = mk(VSL, FSR); gl.useProgram(pregen.p); gl.disable(gl.CULL_FACE); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindBuffer(gl.ARRAY_BUFFER, buf.vlak); gl.enableVertexAttribArray(pregen.a.p); gl.vertexAttribPointer(pregen.a.p, 3, gl.FLOAT, false, 0, 0); gl.uniform1f(pregen.u.t, tijd); gl.uniform1f(pregen.u.as, b / h); gl.uniform3fv(pregen.u.k, modus.weer.u.sh); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); }
     if (stenen.length) { // eigen camera, vlak boven de tafel, zodat de ogen goed te lezen zijn
       gl.clear(gl.DEPTH_BUFFER_BIT); var oud = Object.assign({}, cam), sch = schud; schud = 0; Object.assign(cam, { r: 11, x: 0, y: 0.2, z: 0, ya: 0, pi: 1.12 }); var D = kijk(b, h); Object.assign(cam, oud); schud = sch; gl.useProgram(prog.p); gl.uniformMatrix4fv(prog.u.P, false, D.m); gl.uniform3fv(prog.u.O, D.o); [prog.a.p, prog.a.n, prog.a.a].forEach(function (i) { if (i >= 0) gl.enableVertexAttribArray(i); });
-      stenen = stenen.filter(function (q) { q.t += dt; var t = Math.max(0, q.t) / q.d, f = ease(t), y = t < 1 ? Math.abs(Math.cos(t * Math.PI * 2.5)) * Math.pow(1 - t, 1.25) * 2.6 : 0, rest = Math.pow(Math.max(0, 1 - t), 1.6); if (q.t < 0) return true; if (t >= 1) q.g = Math.min(1, q.g + dt * 5); var s = q.s; if (q.weg !== undefined) { s *= 1 - ease((tijd - q.weg) * 4); if (s < 0.02) return false; } else if (q.raak && t >= 1) s *= 1 + 0.16 * Math.sin(Math.min(1, (t - 1) * 3.5) * Math.PI);
-        var c = [0.90, 0.88, 0.81], w = q.raak ? [0.93, 0.66, 0.12] : [0.42, 0.44, 0.46]; c = c.map(function (a, i) { return a + (w[i] - a) * q.g; });
-        teken('dob', model(q.sx * (1 - f) + q.x, y + 0.3, q.sz * (1 - f) + q.z, q.ya + rest * q.r1, s, q.b[0] + rest * q.r2, q.b[1] + rest * q.r1 * 1.3), c, 0, 1); return true; });
+      stenen = stenen.filter(function (q) { q.t += dt; var t = Math.max(0, q.t) / q.d, f = ease(t), y = t < 1 ? Math.abs(Math.cos(t * Math.PI * 2.5)) * Math.pow(1 - t, 1.25) * q.hup : 0, rest = Math.pow(Math.max(0, 1 - t), 1.6); if (q.t < 0) return true; if (t >= 1) q.g = Math.min(1, q.g + dt * 5); var s = q.s; if (q.weg !== undefined) { s *= 1 - ease((tijd - q.weg) * 4); if (s < 0.02) return false; } else if (q.raak && t >= 1) s *= 1 + 0.34 * Math.sin(Math.min(1, (q.t - q.d) * 3.4) * Math.PI);
+        var c = [0.90, 0.88, 0.81], w = q.raak ? [0.93, 0.66, 0.12] : [0.60, 0.61, 0.60]; c = c.map(function (a, i) { return a + (w[i] - a) * q.g; });
+        teken('dob', model(q.sx * (1 - f) + q.x, y + 0.3, q.sz * (1 - f) + q.z, q.ya + rest * q.r1, s, q.b[0] + rest * q.r2, q.b[1] + rest * q.r1 * 1.3), c, 0, 1); return true; }); landen();
     }
     if (V.merk) { var ml = []; if (modus && modus.gevecht && modus.tel && !stenen.length) { var gr = {}; stukken.forEach(function (q) { if (q.weg || q.om) return; var g = gr[q.zijde + q.k] = gr[q.zijde + q.k] || { z: q.zijde, k: q.k, x: 0, y: 0, d: 9, n: 0 }; g.x += q.x; g.d = Math.min(g.d, q.z); g.y = Math.max(g.y, q.y); g.n++; });
       Object.keys(gr).forEach(function (i) { var g = gr[i], t = (modus.tel[g.z][g.k] || 0) - ((modus.weg || {})[i] || 0); if (t < 2) return; var X = g.x / g.n, Y = g.y + (g.k === 'inf' ? 1.75 : g.k === 'tank' ? 1.25 : SCHIP[g.k] ? 1.5 : 1.0), Z2 = g.d, m = C.m, w = m[3] * X + m[7] * Y + m[11] * Z2 + m[15]; ml.push({ id: i, z: g.z, n: t, x: ((m[0] * X + m[4] * Y + m[8] * Z2 + m[12]) / w + 1) / 2 * d.clientWidth, y: (1 - (m[1] * X + m[5] * Y + m[9] * Z2 + m[13]) / w) / 2 * (d.clientHeight - dekking) }); });
       ml.sort(function (a, b) { return b.y - a.y; }); ml.forEach(function (a, i) { a.x = Math.max(16, Math.min(d.clientWidth - 16, a.x)); for (var j = 0; j < i; j++) if (Math.abs(ml[j].x - a.x) < 30 && Math.abs(ml[j].y - a.y) < 25) a.y = ml[j].y - 25; if (a.y < 60) { a.y = 60; for (j = 0; j < i; j++) if (Math.abs(ml[j].y - a.y) < 25 && Math.abs(ml[j].x - a.x) < 30) { a.x = ml[j].x + (a.x < ml[j].x ? -30 : 30); } } }); } V.merk(ml); }
-    if (nu < wakker || (!film && (taken.length || deeltjes.length)) || sleep) loopt = requestAnimationFrame(stap);
+    if (nu < wakker || (!film && (taken.length || deeltjes.length || gegooid)) || sleep) loopt = requestAnimationFrame(stap);
   }
   FL.veld = V;
 })();
@@ -952,8 +963,9 @@ var FL = typeof FL === 'undefined' ? {} : FL;
     vuur: function (c, l, raak, zee) { // l: wie er schiet; gelijk met de flitsen op het slagveld
       klaar(c); var z = FL.knal.zwaarte(l), ks = Object.keys(l).filter(function (k) { return l[k] && WAPEN[k]; });
       ks.forEach(function (k) { var w = WAPEN[k], n = Math.min(l[k], w[1]), v = w[2] / Math.sqrt(n) * (ks.length > 2 ? 0.85 : 1); for (var i = 0; i < n; i++) { if (k === 'bom') { speel('fluit', i * 0.1, v); speel('bom', 0.4 + i * 0.13, v * (raak ? 1 : 0.6)); } else speel(w[0], 0.02 + i * (w[0] === 'slag' ? 0.13 : 0.075) + Math.random() * 0.05, v); } });
-      if (raak) for (var j = 0; j < Math.min(raak, z === 3 ? 2 : 3); j++) speel('in' + z + (zee ? 'w' : ''), 0.38 + j * 0.11, (z === 3 ? 1 : 0.9) / (1 + j * 0.5));
+      if (raak) for (var j = 0; j < Math.min(raak, z === 3 ? 4 : 5); j++) speel('in' + z + (zee ? 'w' : ''), 0.38 + j * (raak > 3 ? 0.14 : 0.24), (z === 3 ? 1 : 0.9) / (1 + j * 0.25));
     },
+    weg: function (c, n, zee) { klaar(c); for (var j = 0; j < Math.min(n, 4); j++) speel('in2' + (zee ? 'w' : ''), j * 0.13, 0.75 / (1 + j * 0.3)); }, // wat sneuvelt
     ver: function (c, k, naar, hoog) { klaar(c); var l = haal(k), s = c.createBufferSource(); s.buffer = l[Math.random() < 0.5 ? 0 : 1]; s.playbackRate.value = hoog ? hoog * (0.97 + Math.random() * 0.06) : 0.86 + Math.random() * 0.14; s.connect(naar); s.start(); }, // voor een schot in de verte, via een eigen filter
     raket: function (c) { klaar(c); speel('fluit', 0, 1, 0.8); speel('in3', 0.38, 1); }
   };
