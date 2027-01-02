@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rkSiOYscqT7VVBZA0k6QpN5FY6vZSQBxo+lWC8Uk834=' 'sha256-xwYeVIRm+GqwrQncvFVk8Xa+bQLfV0rt5sRe/xNtTP4='; style-src 'sha256-bjUBtZl05giCtWkZAnuq0UBFPEr1rLejJHl0X4OeJcU='; font-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rkSiOYscqT7VVBZA0k6QpN5FY6vZSQBxo+lWC8Uk834=' 'sha256-hUTFeqH+4iR0078PdbDt4ShuAgN5rCYAPVQUe7EX6Ak='; style-src 'sha256-bjUBtZl05giCtWkZAnuq0UBFPEr1rLejJHl0X4OeJcU='; font-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script>/* Staat als eerste in de pagina: wie de app al gebruikt, gaat meteen door. De welkomstpagina blijft te zien via #welkom. */
 (function () {
   var l = location, door = false; if (/^#welkom/.test(l.hash) || /app\.html$/.test(l.pathname)) return; // nooit in een kringetje
@@ -598,7 +598,7 @@ if (typeof module !== 'undefined') module.exports = FL;
 (function () {
   'use strict';
   var B = FL.basis, h = B.h, D = FL.delen, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
-  var APP = 'app.html', FILM = 'welkom/film-c4b38fe152.js', rustig = false, geluid = false, V = null, nu = null, vak = null; try { rustig = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* oude browser */ }
+  var APP = 'app.html', FILM = 'welkom/film-d9a86707f9.js', rustig = false, geluid = false, V = null, nu = null, vak = null; try { rustig = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* oude browser */ }
   B.geluidAan(false);
 
   /* ---- de film achter de pagina: één beeld tegelijk, met een korte zwarte snede ertussen ---- */
